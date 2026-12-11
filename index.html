@@ -508,8 +508,10 @@
       const img = document.getElementById("profilePhoto");
       img.src = "";
       img.classList.remove("visible");
+      
       const ph = document.querySelector(".photo-frame .placeholder");
       if (ph) ph.style.display = "block";
+      
       document.getElementById("photoInput").value = "";
     }
 

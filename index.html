@@ -131,6 +131,66 @@
       color: var(--text-muted);
     }
 
+    /* Foto de perfil */
+    .photo-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .photo-frame {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      overflow: hidden;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-frame img.visible { display: block; }
+
+    .photo-frame .placeholder {
+      color: #9ca3af;
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .photo-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .photo-controls button {
+      background: transparent;
+      border: 1px dashed var(--accent);
+      color: var(--primary);
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .photo-controls button:hover { background: rgba(59,130,246,0.08); }
+
+    /* Temas: la foto se centra en editorial y va a la izquierda en los demás */
+    .cv-sheet.theme-editorial .photo-block { justify-content: center; }
+    .cv-sheet.theme-moderno .photo-frame { border-radius: 12px; }
+
+    /* Secciones */
     .section { margin-bottom: 18px; }
 
     .section-title {
@@ -236,7 +296,7 @@
 
     @media print {
       body { background: #fff; }
-      .toolbar, .remove-btn, .add-item-btn { display: none !important; }
+      .toolbar, .remove-btn, .add-item-btn, .photo-controls { display: none !important; }
       .sheet-wrapper { padding: 0; }
       .cv-sheet {
         width: 100%;
@@ -244,7 +304,8 @@
         padding: 0;
         box-shadow: none;
       }
-      .entry, .section { break-inside: avoid; }
+      .entry, .section, .photo-block { break-inside: avoid; }
+      .photo-frame { border-color: var(--primary) !important; }
     }
   </style>
 </head>
@@ -268,6 +329,18 @@
   <div class="sheet-wrapper">
     <main id="cvSheet" class="cv-sheet theme-clasico">
       <header class="header">
+        <div class="photo-block">
+          <div class="photo-frame">
+            <span class="placeholder">Sin foto</span>
+            <img id="profilePhoto" alt="Foto de perfil" />
+          </div>
+          <div class="photo-controls">
+            <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(event)" />
+            <button type="button" onclick="document.getElementById('photoInput').click()">📷 Subir foto</button>
+            <button type="button" onclick="removePhoto()">✕ Quitar foto</button>
+          </div>
+        </div>
+
         <h1 class="name" contenteditable="true">Nombre Apellidos</h1>
         <p class="role" contenteditable="true">Puesto objetivo / Perfil profesional</p>
         <div class="contact-row">
@@ -400,7 +473,6 @@
       article.className = "entry";
       article.innerHTML = experienceTemplate();
       list.appendChild(article);
-      // Enfocar el primer campo editable del nuevo bloque
       const firstField = article.querySelector('[contenteditable="true"]');
       if (firstField) firstField.focus();
     }
@@ -414,6 +486,31 @@
       list.appendChild(article);
       const firstField = article.querySelector('[contenteditable="true"]');
       if (firstField) firstField.focus();
+    }
+
+    // --- Cargar foto desde el dispositivo ---
+    function loadPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById("profilePhoto");
+        img.src = e.target.result;
+        img.classList.add("visible");
+        const ph = document.querySelector(".photo-frame .placeholder");
+        if (ph) ph.style.display = "none";
+      };
+      reader.readAsDataURL(file); // convierte la imagen a base64
+    }
+
+    // --- Quitar la foto ---
+    function removePhoto() {
+      const img = document.getElementById("profilePhoto");
+      img.src = "";
+      img.classList.remove("visible");
+      const ph = document.querySelector(".photo-frame .placeholder");
+      if (ph) ph.style.display = "block";
+      document.getElementById("photoInput").value = "";
     }
 
     // --- Restaurar ejemplo (recarga limpia) ---

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Currículum (HTML a PDF)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #3b82f6;
+      --bg-page: #e5e7eb;
+      --bg-sheet: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border: #d1d5db;
+      --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    /* Barra superior de controles */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: #111827;
+      color: #f9fafb;
+      padding: 12px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toolbar label { font-size: 0.9rem; color: #d1d5db; }
+
+    .toolbar select,
+    .toolbar button {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .toolbar select {
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid #374151;
+    }
+
+    .btn-secondary { background: #374151; color: #fff; }
+    .btn-secondary:hover { background: #4b5563; }
+
+    .btn-primary { background: #2563eb; color: #fff; font-weight: 600; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    /* Hoja A4 */
+    .sheet-wrapper {
+      padding: 24px 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cv-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--bg-sheet);
+      padding: 22mm 20mm;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      transition: all 0.25s ease;
+    }
+
+    /* Campos editables */
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 3px;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+    [contenteditable="true"]:hover { background: rgba(59, 130, 246, 0.06); }
+    [contenteditable="true"]:focus {
+      background: rgba(59, 130, 246, 0.1);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Cabecera y secciones base */
+    .header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 4px 0;
+    }
+
+    .role {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 10px 0;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .section { margin-bottom: 18px; }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin: 0 0 10px 0;
+    }
+
+    .entry {
+      position: relative;
+      margin-bottom: 12px;
+      padding-right: 28px;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .entry-sub {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .entry-desc { font-size: 0.93rem; margin: 0; }
+
+    .remove-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: transparent;
+      color: #9ca3af;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .remove-btn:hover { color: #dc2626; background: #fee2e2; }
+
+    .add-item-btn {
+      background: transparent;
+      border: 1px dashed var(--accent);
+      color: var(--primary);
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .add-item-btn:hover { background: rgba(59, 130, 246, 0.08); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    /* ESTILO 1: Clásico (por defecto) */
+    .cv-sheet.theme-clasico {
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* ESTILO 2: Editorial / Elegante */
+    .cv-sheet.theme-editorial {
+      --primary: #3f2e21;
+      --accent: #8c5a3c;
+      --font-body: Georgia, "Times New Roman", serif;
+    }
+    .cv-sheet.theme-editorial .header {
+      text-align: center;
+      border-bottom: 1px solid var(--primary);
+    }
+    .cv-sheet.theme-editorial .contact-row { justify-content: center; }
+
+    /* ESTILO 3: Moderno / Verde Técnico */
+    .cv-sheet.theme-moderno {
+      --primary: #0f766e;
+      --accent: #0d9488;
+      --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+    .cv-sheet.theme-moderno .header {
+      border-left: 6px solid var(--primary);
+      border-bottom: none;
+      padding-left: 14px;
+    }
+
+    /* IMPRESIÓN / EXPORTAR A PDF */
+    @page { size: A4; margin: 14mm; }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar, .remove-btn, .add-item-btn { display: none !important; }
+      .sheet-wrapper { padding: 0; }
+      .cv-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+      }
+      .entry, .section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <label for="themeSelect">Estilo visual:</label>
+      <select id="themeSelect" onchange="changeTheme(this.value)">
+        <option value="theme-clasico">Clásico Azul (Ejecutivo)</option>
+        <option value="theme-editorial">Editorial Serif (Clásico/Humanidades)</option>
+        <option value="theme-moderno">Moderno Verde (Tech/Producto)</option>
+      </select>
+    </div>
+
+    <div class="toolbar-group">
+      <button class="btn-secondary" type="button" onclick="resetDemo()">Restaurar ejemplo</button>
+      <button class="btn-primary" type="button" onclick="window.print()">Exportar a PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet-wrapper">
+    <main id="cvSheet" class="cv-sheet theme-clasico">
+      <header class="header">
+        <h1 class="name" contenteditable="true">Nombre Apellidos</h1>
+        <p class="role" contenteditable="true">Puesto objetivo / Perfil profesional</p>
+        <div class="contact-row">
+          <span contenteditable="true">correo@ejemplo.com</span>
+          <span contenteditable="true">+34 600 000 000</span>
+          <span contenteditable="true">Ciudad, País</span>
+          <span contenteditable="true">linkedin.com/in/tu-perfil</span>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title" contenteditable="true">Perfil profesional</h2>
+        <p class="entry-desc" contenteditable="true">
+          Escribe aquí un breve resumen (3-4 líneas) destacando tus años de experiencia, áreas clave de especialidad y el valor que aportas.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title" contenteditable="true">Experiencia laboral</h2>
+        <div id="experienceList">
+          <article class="entry">
+            <button class="remove-btn" type="button" title="Eliminar bloque" onclick="removeEntry(this)">✕</button>
+            <div class="entry-header">
+              <span contenteditable="true">Puesto desempeñado</span>
+              <span contenteditable="true">Ene 2023 – Actualidad</span>
+            </div>
+            <div class="entry-sub">
+              <span contenteditable="true">Nombre de la empresa</span>
+              <span contenteditable="true">Ciudad</span>
+            </div>
+            <p class="entry-desc" contenteditable="true">
+              Describe tus principales responsabilidades, proyectos liderados y logros medibles.
+            </p>
+          </article>
+        </div>
+        <button class="add-item-btn" type="button" onclick="addExperience()">+ Añadir experiencia</button>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title" contenteditable="true">Formación académica</h2>
+        <div id="educationList">
+          <article class="entry">
+            <button class="remove-btn" type="button" title="Eliminar bloque" onclick="removeEntry(this)">✕</button>
+            <div class="entry-header">
+              <span contenteditable="true">Grado / Máster / Certificación</span>
+              <span contenteditable="true">2018 – 2022</span>
+            </div>
+            <div class="entry-sub">
+              <span contenteditable="true">Universidad o centro de estudios</span>
+              <span contenteditable="true">Ciudad</span>
+            </div>
+            <p class="entry-desc" contenteditable="true">
+              Especialidad, trabajo de fin de grado o menciones relevantes (opcional).
+            </p>
+          </article>
+        </div>
+        <button class="add-item-btn" type="button" onclick="addEducation()">+ Añadir formación</button>
+      </section>
+
+      <section class="section two-col">
+        <div>
+          <h2 class="section-title" contenteditable="true">Habilidades</h2>
+          <p class="entry-desc" contenteditable="true">
+            Herramientas, tecnologías, metodologías o competencias clave separadas por comas.
+          </p>
+        </div>
+        <div>
+          <h2 class="section-title" contenteditable="true">Idiomas</h2>
+          <p class="entry-desc" contenteditable="true">
+            Español (Nativo), Inglés (C1 — Avanzado)
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // --- Cambio de tema ---
+    function changeTheme(themeClass) {
+      const sheet = document.getElementById("cvSheet");
+      sheet.classList.remove("theme-clasico", "theme-editorial", "theme-moderno");
+      sheet.classList.add(themeClass);
+    }
+
+    // --- Eliminar bloque ---
+    function removeEntry(btn) {
+      const entry = btn.closest(".entry");
+      if (entry) entry.remove();
+    }
+
+    // --- Plantillas de bloque ---
+    function experienceTemplate() {
+      return `
+        <button class="remove-btn" type="button" title="Eliminar bloque" onclick="removeEntry(this)">✕</button>
+        <div class="entry-header">
+          <span contenteditable="true">Puesto desempeñado</span>
+          <span contenteditable="true">Mes Año – Mes Año</span>
+        </div>
+        <div class="entry-sub">
+          <span contenteditable="true">Nombre de la empresa</span>
+          <span contenteditable="true">Ciudad</span>
+        </div>
+        <p class="entry-desc" contenteditable="true">
+          Describe tus principales responsabilidades, proyectos liderados y logros medibles.
+        </p>
+      `;
+    }
+
+    function educationTemplate() {
+      return `
+        <button class="remove-btn" type="button" title="Eliminar bloque" onclick="removeEntry(this)">✕</button>
+        <div class="entry-header">
+          <span contenteditable="true">Grado / Máster / Certificación</span>
+          <span contenteditable="true">Año – Año</span>
+        </div>
+        <div class="entry-sub">
+          <span contenteditable="true">Universidad o centro de estudios</span>
+          <span contenteditable="true">Ciudad</span>
+        </div>
+        <p class="entry-desc" contenteditable="true">
+          Especialidad, trabajo de fin de grado o menciones relevantes (opcional).
+        </p>
+      `;
+    }
+
+    // --- Añadir experiencia ---
+    function addExperience() {
+      const list = document.getElementById("experienceList");
+      const article = document.createElement("article");
+      article.className = "entry";
+      article.innerHTML = experienceTemplate();
+      list.appendChild(article);
+      // Enfocar el primer campo editable del nuevo bloque
+      const firstField = article.querySelector('[contenteditable="true"]');
+      if (firstField) firstField.focus();
+    }
+
+    // --- Añadir formación ---
+    function addEducation() {
+      const list = document.getElementById("educationList");
+      const article = document.createElement("article");
+      article.className = "entry";
+      article.innerHTML = educationTemplate();
+      list.appendChild(article);
+      const firstField = article.querySelector('[contenteditable="true"]');
+      if (firstField) firstField.focus();
+    }
+
+    // --- Restaurar ejemplo (recarga limpia) ---
+    function resetDemo() {
+      if (confirm("¿Restaurar el currículum de ejemplo? Se perderán los cambios actuales.")) {
+        location.reload();
+      }
+    }
+  </script>
+</body>
+</html>

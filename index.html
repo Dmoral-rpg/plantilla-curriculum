@@ -139,6 +139,11 @@
       margin-bottom: 14px;
     }
 
+    /* Clase para ocultar el marco cuando no hay foto */
+    .oculto {
+      display: none !important;
+    }
+
     .photo-frame {
       width: 96px;
       height: 96px;
@@ -150,6 +155,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      position: relative;
     }
 
     .photo-frame img {
@@ -157,15 +163,6 @@
       height: 100%;
       object-fit: cover;
       display: none;
-    }
-
-    .photo-frame img.visible { display: block; }
-
-    .photo-frame .placeholder {
-      color: #9ca3af;
-      font-size: 0.7rem;
-      text-align: center;
-      padding: 4px;
     }
 
     .photo-controls {
@@ -329,10 +326,11 @@
   <div class="sheet-wrapper">
     <main id="cvSheet" class="cv-sheet theme-clasico">
       <header class="header">
-        <div class="photo-block">
+        
+        <!-- El bloque empieza con la clase 'oculto' para que no se vea el círculo si no hay foto -->
+        <div class="photo-block oculto" id="photoBlock">
           <div class="photo-frame">
-            <span class="placeholder">Sin foto</span>
-            <img id="profilePhoto" alt="Foto de perfil" />
+            <img id="profilePhoto" alt="Foto de perfil" style="display: none;" />
           </div>
           <div class="photo-controls">
             <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(event)" />
@@ -340,6 +338,9 @@
             <button type="button" onclick="removePhoto()">✕ Quitar foto</button>
           </div>
         </div>
+
+        <!-- Botón que se muestra solo si no hay foto (para poder subirla) -->
+        <button type="button" id="btnAddPhoto" class="add-item-btn" style="margin-bottom: 14px;" onclick="document.getElementById('photoInput').click()">+ Añadir foto de perfil</button>
 
         <h1 class="name" contenteditable="true">Nombre Apellidos</h1>
         <p class="role" contenteditable="true">Puesto objetivo / Perfil profesional</p>
@@ -496,21 +497,24 @@
       reader.onload = function (e) {
         const img = document.getElementById("profilePhoto");
         img.src = e.target.result;
-        img.classList.add("visible");
-        const ph = document.querySelector(".photo-frame .placeholder");
-        if (ph) ph.style.display = "none";
+        img.style.display = "block";
+        
+        // Mostramos el marco de la foto y ocultamos el botón de "Añadir foto"
+        document.getElementById("photoBlock").classList.remove("oculto");
+        document.getElementById("btnAddPhoto").style.display = "none";
       };
-      reader.readAsDataURL(file); // convierte la imagen a base64
+      reader.readAsDataURL(file); 
     }
 
     // --- Quitar la foto ---
     function removePhoto() {
       const img = document.getElementById("profilePhoto");
-      img.src = "";
-      img.classList.remove("visible");
+      img.src = ""; 
+      img.style.display = "none";
       
-      const ph = document.querySelector(".photo-frame .placeholder");
-      if (ph) ph.style.display = "block";
+      // Ocultamos el marco de la foto y volvemos a mostrar el botón de "Añadir foto"
+      document.getElementById("photoBlock").classList.add("oculto");
+      document.getElementById("btnAddPhoto").style.display = "block";
       
       document.getElementById("photoInput").value = "";
     }

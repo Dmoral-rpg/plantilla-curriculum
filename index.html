@@ -24,7 +24,8 @@
       font-family: var(--font-body);
       background: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.45;
+      /* Interlineado general más compacto */
+      line-height: 1.35; 
     }
 
     /* Barra superior de controles */
@@ -74,7 +75,7 @@
     .btn-primary { background: #2563eb; color: #fff; font-weight: 600; }
     .btn-primary:hover { background: #1d4ed8; }
 
-    /* Hoja A4 */
+    /* Hoja A4 - Márgenes reducidos para aprovechar la página */
     .sheet-wrapper {
       padding: 24px 12px;
       display: flex;
@@ -85,7 +86,7 @@
       width: 210mm;
       min-height: 297mm;
       background: var(--bg-sheet);
-      padding: 22mm 20mm;
+      padding: 14mm 16mm; /* Reducido de 22mm 20mm */
       box-shadow: 0 10px 30px rgba(0,0,0,0.12);
       transition: all 0.25s ease;
     }
@@ -102,32 +103,44 @@
       box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
     }
 
-    /* Cabecera y secciones base */
+    /* Cabecera */
     .header {
       border-bottom: 2px solid var(--primary);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      padding-bottom: 10px; /* Reducido */
+      margin-bottom: 14px;  /* Reducido */
+    }
+
+    /* Nueva estructura de la cabecera para poner la foto a la derecha */
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-info {
+      flex: 1;
     }
 
     .name {
-      font-size: 2rem;
+      font-size: 1.8rem; /* Ligeramente más pequeño (antes 2rem) */
       font-weight: 700;
       color: var(--primary);
-      margin: 0 0 4px 0;
+      margin: 0 0 2px 0;
     }
 
     .role {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--accent);
-      margin: 0 0 10px 0;
+      margin: 0 0 8px 0;
     }
 
     .contact-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.9rem;
+      gap: 12px;
+      font-size: 0.85rem; /* Más pequeño */
       color: var(--text-muted);
     }
 
@@ -135,18 +148,14 @@
     .photo-block {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 14px;
+      gap: 12px;
     }
 
-    /* Clase para ocultar el marco cuando no hay foto */
-    .oculto {
-      display: none !important;
-    }
+    .oculto { display: none !important; }
 
     .photo-frame {
-      width: 96px;
-      height: 96px;
+      width: 85px;  /* Un poco más pequeña para compensar */
+      height: 85px;
       border-radius: 50%;
       border: 3px solid var(--primary);
       overflow: hidden;
@@ -155,7 +164,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      position: relative;
     }
 
     .photo-frame img {
@@ -168,43 +176,39 @@
     .photo-controls {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
-    .photo-controls button {
+    .photo-controls button, .btn-add-photo {
       background: transparent;
       border: 1px dashed var(--accent);
       color: var(--primary);
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 5px;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       cursor: pointer;
     }
 
-    .photo-controls button:hover { background: rgba(59,130,246,0.08); }
+    .photo-controls button:hover, .btn-add-photo:hover { background: rgba(59,130,246,0.08); }
 
-    /* Temas: la foto se centra en editorial y va a la izquierda en los demás */
-    .cv-sheet.theme-editorial .photo-block { justify-content: center; }
-    .cv-sheet.theme-moderno .photo-frame { border-radius: 12px; }
-
-    /* Secciones */
-    .section { margin-bottom: 18px; }
+    /* Secciones y textos */
+    .section { margin-bottom: 14px; } /* Reducido */
 
     .section-title {
-      font-size: 1.05rem;
+      font-size: 0.95rem; /* Más pequeño (antes 1.05) */
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--primary);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 4px;
-      margin: 0 0 10px 0;
+      padding-bottom: 3px;
+      margin: 0 0 8px 0;
     }
 
     .entry {
       position: relative;
-      margin-bottom: 12px;
-      padding-right: 28px;
+      margin-bottom: 10px; /* Reducido */
+      padding-right: 24px;
     }
 
     .entry-header {
@@ -212,18 +216,19 @@
       justify-content: space-between;
       gap: 12px;
       font-weight: 600;
+      font-size: 0.95rem;
     }
 
     .entry-sub {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
-    .entry-desc { font-size: 0.93rem; margin: 0; }
+    .entry-desc { font-size: 0.88rem; margin: 0; }
 
     .remove-btn {
       position: absolute;
@@ -232,9 +237,9 @@
       background: transparent;
       color: #9ca3af;
       border: none;
-      font-size: 1rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      padding: 2px 6px;
+      padding: 2px 4px;
       border-radius: 4px;
     }
     .remove-btn:hover { color: #dc2626; background: #fee2e2; }
@@ -243,28 +248,30 @@
       background: transparent;
       border: 1px dashed var(--accent);
       color: var(--primary);
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 5px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       cursor: pointer;
-      margin-top: 4px;
+      margin-top: 2px;
     }
     .add-item-btn:hover { background: rgba(59, 130, 246, 0.08); }
 
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
-    /* ESTILO 1: Clásico (por defecto) */
+    /* ESTILOS DE LOS TEMAS */
+    
+    /* Clásico */
     .cv-sheet.theme-clasico {
       --primary: #1e3a8a;
       --accent: #2563eb;
       --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* ESTILO 2: Editorial / Elegante */
+    /* Editorial (Mantenemos la foto centrada para que no se rompa su diseño) */
     .cv-sheet.theme-editorial {
       --primary: #3f2e21;
       --accent: #8c5a3c;
@@ -274,9 +281,12 @@
       text-align: center;
       border-bottom: 1px solid var(--primary);
     }
+    .cv-sheet.theme-editorial .header-content {
+      flex-direction: column-reverse; /* Foto arriba, datos abajo */
+    }
     .cv-sheet.theme-editorial .contact-row { justify-content: center; }
 
-    /* ESTILO 3: Moderno / Verde Técnico */
+    /* Moderno */
     .cv-sheet.theme-moderno {
       --primary: #0f766e;
       --accent: #0d9488;
@@ -287,21 +297,22 @@
       border-bottom: none;
       padding-left: 14px;
     }
+    .cv-sheet.theme-moderno .photo-frame { border-radius: 12px; }
 
     /* IMPRESIÓN / EXPORTAR A PDF */
-    @page { size: A4; margin: 14mm; }
+    @page { size: A4; margin: 10mm; } /* Márgenes de impresión un poco más ajustados */
 
     @media print {
       body { background: #fff; }
-      .toolbar, .remove-btn, .add-item-btn, .photo-controls { display: none !important; }
+      .toolbar, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo { display: none !important; }
       .sheet-wrapper { padding: 0; }
       .cv-sheet {
         width: 100%;
         min-height: auto;
-        padding: 0;
+        padding: 0; /* El margen lo controla @page */
         box-shadow: none;
       }
-      .entry, .section, .photo-block { break-inside: avoid; }
+      .entry, .section, .header, .photo-block { break-inside: avoid; }
       .photo-frame { border-color: var(--primary) !important; }
     }
   </style>
@@ -327,29 +338,36 @@
     <main id="cvSheet" class="cv-sheet theme-clasico">
       <header class="header">
         
-        <!-- El bloque empieza con la clase 'oculto' para que no se vea el círculo si no hay foto -->
-        <div class="photo-block oculto" id="photoBlock">
-          <div class="photo-frame">
-            <img id="profilePhoto" alt="Foto de perfil" style="display: none;" />
+        <!-- Envolvemos la info y la foto en un contenedor flexible -->
+        <div class="header-content">
+          
+          <div class="header-info">
+            <h1 class="name" contenteditable="true">Nombre Apellidos</h1>
+            <p class="role" contenteditable="true">Puesto objetivo / Perfil profesional</p>
+            <div class="contact-row">
+              <span contenteditable="true">correo@ejemplo.com</span>
+              <span contenteditable="true">+34 600 000 000</span>
+              <span contenteditable="true">Ciudad, País</span>
+              <span contenteditable="true">linkedin.com/in/tu-perfil</span>
+            </div>
           </div>
-          <div class="photo-controls">
-            <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(event)" />
-            <button type="button" onclick="document.getElementById('photoInput').click()">📷 Subir foto</button>
-            <button type="button" onclick="removePhoto()">✕ Quitar foto</button>
+
+          <!-- Bloque de la foto a la derecha -->
+          <div class="photo-block oculto" id="photoBlock">
+            <div class="photo-frame">
+              <img id="profilePhoto" alt="Foto de perfil" style="display: none;" />
+            </div>
+            <div class="photo-controls">
+              <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(event)" />
+              <button type="button" onclick="removePhoto()">✕ Quitar</button>
+            </div>
           </div>
+          
         </div>
 
-        <!-- Botón que se muestra solo si no hay foto (para poder subirla) -->
-        <button type="button" id="btnAddPhoto" class="add-item-btn" style="margin-bottom: 14px;" onclick="document.getElementById('photoInput').click()">+ Añadir foto de perfil</button>
+        <!-- Botón para añadir foto si está oculta -->
+        <button type="button" id="btnAddPhoto" class="btn-add-photo" style="margin-top: 8px;" onclick="document.getElementById('photoInput').click()">+ Añadir foto de perfil</button>
 
-        <h1 class="name" contenteditable="true">Nombre Apellidos</h1>
-        <p class="role" contenteditable="true">Puesto objetivo / Perfil profesional</p>
-        <div class="contact-row">
-          <span contenteditable="true">correo@ejemplo.com</span>
-          <span contenteditable="true">+34 600 000 000</span>
-          <span contenteditable="true">Ciudad, País</span>
-          <span contenteditable="true">linkedin.com/in/tu-perfil</span>
-        </div>
       </header>
 
       <section class="section">
@@ -489,7 +507,7 @@
       if (firstField) firstField.focus();
     }
 
-    // --- Cargar foto desde el dispositivo ---
+    // --- Cargar foto ---
     function loadPhoto(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -499,27 +517,25 @@
         img.src = e.target.result;
         img.style.display = "block";
         
-        // Mostramos el marco de la foto y ocultamos el botón de "Añadir foto"
         document.getElementById("photoBlock").classList.remove("oculto");
         document.getElementById("btnAddPhoto").style.display = "none";
       };
       reader.readAsDataURL(file); 
     }
 
-    // --- Quitar la foto ---
+    // --- Quitar foto ---
     function removePhoto() {
       const img = document.getElementById("profilePhoto");
       img.src = ""; 
       img.style.display = "none";
       
-      // Ocultamos el marco de la foto y volvemos a mostrar el botón de "Añadir foto"
       document.getElementById("photoBlock").classList.add("oculto");
-      document.getElementById("btnAddPhoto").style.display = "block";
+      document.getElementById("btnAddPhoto").style.display = "inline-block";
       
       document.getElementById("photoInput").value = "";
     }
 
-    // --- Restaurar ejemplo (recarga limpia) ---
+    // --- Restaurar ejemplo ---
     function resetDemo() {
       if (confirm("¿Restaurar el currículum de ejemplo? Se perderán los cambios actuales.")) {
         location.reload();

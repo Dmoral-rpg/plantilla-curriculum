@@ -437,29 +437,25 @@
   </div>
 
   <script>
-    // --- EXPORTAR A WORD (MÉTODO INFALIBLE) ---
+    // --- EXPORTAR A WORD ---
     function exportarWord() {
       const cvOriginal = document.getElementById("cvSheet");
       const cvClon = cvOriginal.cloneNode(true);
 
-      // Limpiamos los botones de edición
       const botonesAEliminar = cvClon.querySelectorAll('.remove-btn, .add-item-btn, .photo-controls, .btn-add-photo');
       botonesAEliminar.forEach(btn => btn.remove());
 
-      // Si la foto está oculta, la quitamos del Word para no dejar huecos
       const photoBlock = cvClon.querySelector('.photo-block');
       if (photoBlock && photoBlock.classList.contains('oculto')) {
         photoBlock.remove();
       }
 
-      // Creamos un HTML con las etiquetas que Word entiende perfectamente
       const htmlContent = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
         <head>
           <meta charset="utf-8">
           <title>Curriculum</title>
           <style>
-            /* Estilos básicos adaptados a Word */
             body { font-family: Arial, sans-serif; color: #333; }
             .header { border-bottom: 2pt solid #1e3a8a; padding-bottom: 10pt; margin-bottom: 15pt; }
             .name { font-size: 20pt; color: #1e3a8a; margin: 0; font-weight: bold; }
@@ -479,12 +475,11 @@
         </html>
       `;
 
-      // Descargamos el archivo como .doc
       const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Mi_Curriculum.doc"; // Extensión .doc (Word lo abre perfectamente)
+      a.download = "Mi_Curriculum.doc";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -597,4 +592,4 @@
     }
   </script>
 </body>
-</html>
+</html> 

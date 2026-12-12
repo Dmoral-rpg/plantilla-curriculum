@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generador de Currículum (HTML a PDF)</title>
+  <title>Generador de Currículum (HTML a PDF y Word)</title>
+  
   <style>
     :root {
       --primary: #1e3a8a;
@@ -73,6 +74,10 @@
 
     .btn-primary { background: #2563eb; color: #fff; font-weight: 600; }
     .btn-primary:hover { background: #1d4ed8; }
+
+    /* Botón de Word */
+    .btn-word { background: #10b981; color: #fff; font-weight: 600; }
+    .btn-word:hover { background: #059669; }
 
     /* Hoja A4 en pantalla */
     .sheet-wrapper {
@@ -259,15 +264,11 @@
     }
 
     /* ESTILOS DE LOS TEMAS */
-    
-    /* Clásico */
     .cv-sheet.theme-clasico {
       --primary: #1e3a8a;
       --accent: #2563eb;
       --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-
-    /* Editorial */
     .cv-sheet.theme-editorial {
       --primary: #3f2e21;
       --accent: #8c5a3c;
@@ -277,9 +278,7 @@
       text-align: center;
       border-bottom: 1px solid var(--primary);
     }
-    .cv-sheet.theme-editorial .header-content {
-      flex-direction: column-reverse;
-    }
+    .cv-sheet.theme-editorial .header-content { flex-direction: column-reverse; }
     .cv-sheet.theme-editorial .photo-block {
       flex-direction: column;
       justify-content: center;
@@ -288,7 +287,6 @@
     }
     .cv-sheet.theme-editorial .contact-row { justify-content: center; }
 
-    /* Moderno */
     .cv-sheet.theme-moderno {
       --primary: #0f766e;
       --accent: #0d9488;
@@ -301,55 +299,23 @@
     }
     .cv-sheet.theme-moderno .photo-frame { border-radius: 12px; }
 
-    /* =========================================
-       CONFIGURACIÓN DE IMPRESIÓN (SOPORTE EXTRA PARA EDGE)
-       ========================================= */
-    @page { 
-      size: A4; 
-      margin: 0; /* Forzamos 0 para quitar la cabecera */
-    }
+    /* IMPRESIÓN / EXPORTAR A PDF */
+    @page { size: A4; margin: 0; }
 
     @media print {
-      /* Forzamos a que los colores de fondo se impriman */
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      body { 
-        background: #fff; 
-        margin: 0; 
-        padding: 0;
-      }
-      
-      .toolbar, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo { 
-        display: none !important; 
-      }
-
-      .sheet-wrapper { 
-        padding: 0; 
-        margin: 0; 
-        display: block; 
-      }
-
+      body { background: #fff; margin: 0; padding: 0; }
+      .toolbar, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo { display: none !important; }
+      .sheet-wrapper { padding: 0; margin: 0; display: block; }
       .cv-sheet {
-        /* Forzamos a que ocupe el 100% del ancho de la hoja en Edge */
         width: 100% !important;
         max-width: 100% !important;
         min-height: 100% !important;
-        /* Reducimos el padding un poco para asegurarnos de que no haya desbordamiento */
         padding: 12mm 14mm !important; 
         box-shadow: none !important;
         margin: 0 !important;
       }
-
-      .entry, .section, .header, .photo-block { 
-        break-inside: avoid; 
-      }
-      
-      .photo-frame { 
-        border-color: var(--primary) !important; 
-      }
+      .entry, .section, .header, .photo-block { break-inside: avoid; }
+      .photo-frame { border-color: var(--primary) !important; }
     }
   </style>
 </head>
@@ -366,6 +332,7 @@
 
     <div class="toolbar-group">
       <button class="btn-secondary" type="button" onclick="resetDemo()">Restaurar ejemplo</button>
+      <button class="btn-word" type="button" onclick="exportarWord()">Exportar a Word</button>
       <button class="btn-primary" type="button" onclick="window.print()">Exportar a PDF</button>
     </div>
   </div>
@@ -470,6 +437,60 @@
   </div>
 
   <script>
+    // --- EXPORTAR A WORD (MÉTODO INFALIBLE) ---
+    function exportarWord() {
+      const cvOriginal = document.getElementById("cvSheet");
+      const cvClon = cvOriginal.cloneNode(true);
+
+      // Limpiamos los botones de edición
+      const botonesAEliminar = cvClon.querySelectorAll('.remove-btn, .add-item-btn, .photo-controls, .btn-add-photo');
+      botonesAEliminar.forEach(btn => btn.remove());
+
+      // Si la foto está oculta, la quitamos del Word para no dejar huecos
+      const photoBlock = cvClon.querySelector('.photo-block');
+      if (photoBlock && photoBlock.classList.contains('oculto')) {
+        photoBlock.remove();
+      }
+
+      // Creamos un HTML con las etiquetas que Word entiende perfectamente
+      const htmlContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset="utf-8">
+          <title>Curriculum</title>
+          <style>
+            /* Estilos básicos adaptados a Word */
+            body { font-family: Arial, sans-serif; color: #333; }
+            .header { border-bottom: 2pt solid #1e3a8a; padding-bottom: 10pt; margin-bottom: 15pt; }
+            .name { font-size: 20pt; color: #1e3a8a; margin: 0; font-weight: bold; }
+            .role { font-size: 12pt; color: #3b82f6; margin: 5pt 0; }
+            .contact-row { font-size: 10pt; color: #666; }
+            .section-title { font-size: 12pt; color: #1e3a8a; text-transform: uppercase; border-bottom: 1pt solid #ccc; margin-top: 15pt; margin-bottom: 10pt; font-weight: bold; }
+            .entry-header { font-weight: bold; font-size: 11pt; margin-bottom: 2pt; }
+            .entry-sub { font-size: 10pt; color: #666; margin-bottom: 5pt; }
+            .entry-desc { font-size: 10pt; margin-bottom: 10pt; }
+            table { width: 100%; border-collapse: collapse; }
+            td { vertical-align: top; width: 50%; }
+          </style>
+        </head>
+        <body>
+          ${cvClon.innerHTML}
+        </body>
+        </html>
+      `;
+
+      // Descargamos el archivo como .doc
+      const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Mi_Curriculum.doc"; // Extensión .doc (Word lo abre perfectamente)
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
     // --- Cambio de tema ---
     function changeTheme(themeClass) {
       const sheet = document.getElementById("cvSheet");

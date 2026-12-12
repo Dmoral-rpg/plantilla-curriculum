@@ -24,7 +24,6 @@
       font-family: var(--font-body);
       background: var(--bg-page);
       color: var(--text-main);
-      /* Interlineado general más compacto */
       line-height: 1.35; 
     }
 
@@ -75,7 +74,7 @@
     .btn-primary { background: #2563eb; color: #fff; font-weight: 600; }
     .btn-primary:hover { background: #1d4ed8; }
 
-    /* Hoja A4 - Márgenes reducidos para aprovechar la página */
+    /* Hoja A4 */
     .sheet-wrapper {
       padding: 24px 12px;
       display: flex;
@@ -86,7 +85,7 @@
       width: 210mm;
       min-height: 297mm;
       background: var(--bg-sheet);
-      padding: 14mm 16mm; /* Reducido de 22mm 20mm */
+      padding: 14mm 16mm;
       box-shadow: 0 10px 30px rgba(0,0,0,0.12);
       transition: all 0.25s ease;
     }
@@ -106,11 +105,10 @@
     /* Cabecera */
     .header {
       border-bottom: 2px solid var(--primary);
-      padding-bottom: 10px; /* Reducido */
-      margin-bottom: 14px;  /* Reducido */
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    /* Nueva estructura de la cabecera para poner la foto a la derecha */
     .header-content {
       display: flex;
       justify-content: space-between;
@@ -123,7 +121,7 @@
     }
 
     .name {
-      font-size: 1.8rem; /* Ligeramente más pequeño (antes 2rem) */
+      font-size: 1.8rem;
       font-weight: 700;
       color: var(--primary);
       margin: 0 0 2px 0;
@@ -140,7 +138,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.85rem; /* Más pequeño */
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
@@ -154,7 +152,7 @@
     .oculto { display: none !important; }
 
     .photo-frame {
-      width: 85px;  /* Un poco más pequeña para compensar */
+      width: 85px;
       height: 85px;
       border-radius: 50%;
       border: 3px solid var(--primary);
@@ -192,10 +190,10 @@
     .photo-controls button:hover, .btn-add-photo:hover { background: rgba(59,130,246,0.08); }
 
     /* Secciones y textos */
-    .section { margin-bottom: 14px; } /* Reducido */
+    .section { margin-bottom: 14px; }
 
     .section-title {
-      font-size: 0.95rem; /* Más pequeño (antes 1.05) */
+      font-size: 0.95rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -207,7 +205,7 @@
 
     .entry {
       position: relative;
-      margin-bottom: 10px; /* Reducido */
+      margin-bottom: 10px;
       padding-right: 24px;
     }
 
@@ -271,7 +269,7 @@
       --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Editorial (Mantenemos la foto centrada para que no se rompa su diseño) */
+    /* Editorial */
     .cv-sheet.theme-editorial {
       --primary: #3f2e21;
       --accent: #8c5a3c;
@@ -282,7 +280,7 @@
       border-bottom: 1px solid var(--primary);
     }
     .cv-sheet.theme-editorial .header-content {
-      flex-direction: column-reverse; /* Foto arriba, datos abajo */
+      flex-direction: column-reverse;
     }
     .cv-sheet.theme-editorial .contact-row { justify-content: center; }
 
@@ -300,7 +298,7 @@
     .cv-sheet.theme-moderno .photo-frame { border-radius: 12px; }
 
     /* IMPRESIÓN / EXPORTAR A PDF */
-    @page { size: A4; margin: 10mm; } /* Márgenes de impresión un poco más ajustados */
+    @page { size: A4; margin: 10mm; }
 
     @media print {
       body { background: #fff; }
@@ -309,7 +307,7 @@
       .cv-sheet {
         width: 100%;
         min-height: auto;
-        padding: 0; /* El margen lo controla @page */
+        padding: 0;
         box-shadow: none;
       }
       .entry, .section, .header, .photo-block { break-inside: avoid; }
@@ -338,7 +336,6 @@
     <main id="cvSheet" class="cv-sheet theme-clasico">
       <header class="header">
         
-        <!-- Envolvemos la info y la foto en un contenedor flexible -->
         <div class="header-content">
           
           <div class="header-info">
@@ -352,7 +349,6 @@
             </div>
           </div>
 
-          <!-- Bloque de la foto a la derecha -->
           <div class="photo-block oculto" id="photoBlock">
             <div class="photo-frame">
               <img id="profilePhoto" alt="Foto de perfil" style="display: none;" />
@@ -365,7 +361,6 @@
           
         </div>
 
-        <!-- Botón para añadir foto si está oculta -->
         <button type="button" id="btnAddPhoto" class="btn-add-photo" style="margin-top: 8px;" onclick="document.getElementById('photoInput').click()">+ Añadir foto de perfil</button>
 
       </header>
@@ -398,21 +393,22 @@
         <button class="add-item-btn" type="button" onclick="addExperience()">+ Añadir experiencia</button>
       </section>
 
+      <!-- APARTADO MODIFICADO A "FORMACIÓN" -->
       <section class="section">
-        <h2 class="section-title" contenteditable="true">Formación académica</h2>
+        <h2 class="section-title" contenteditable="true">Formación</h2>
         <div id="educationList">
           <article class="entry">
             <button class="remove-btn" type="button" title="Eliminar bloque" onclick="removeEntry(this)">✕</button>
             <div class="entry-header">
-              <span contenteditable="true">Grado / Máster / Certificación</span>
+              <span contenteditable="true">Título, curso o certificación</span>
               <span contenteditable="true">2018 – 2022</span>
             </div>
             <div class="entry-sub">
-              <span contenteditable="true">Universidad o centro de estudios</span>
+              <span contenteditable="true">Universidad, centro o entidad</span>
               <span contenteditable="true">Ciudad</span>
             </div>
             <p class="entry-desc" contenteditable="true">
-              Especialidad, trabajo de fin de grado o menciones relevantes (opcional).
+              Especialidad, trabajo de fin de grado, menciones o detalles del curso (opcional).
             </p>
           </article>
         </div>
@@ -468,19 +464,20 @@
       `;
     }
 
+    // Plantilla de formación actualizada
     function educationTemplate() {
       return `
         <button class="remove-btn" type="button" title="Eliminar bloque" onclick="removeEntry(this)">✕</button>
         <div class="entry-header">
-          <span contenteditable="true">Grado / Máster / Certificación</span>
+          <span contenteditable="true">Título, curso o certificación</span>
           <span contenteditable="true">Año – Año</span>
         </div>
         <div class="entry-sub">
-          <span contenteditable="true">Universidad o centro de estudios</span>
+          <span contenteditable="true">Universidad, centro o entidad</span>
           <span contenteditable="true">Ciudad</span>
         </div>
         <p class="entry-desc" contenteditable="true">
-          Especialidad, trabajo de fin de grado o menciones relevantes (opcional).
+          Especialidad, trabajo de fin de grado, menciones o detalles del curso (opcional).
         </p>
       `;
     }

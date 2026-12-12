@@ -116,9 +116,7 @@
       gap: 20px;
     }
 
-    .header-info {
-      flex: 1;
-    }
+    .header-info { flex: 1; }
 
     .name {
       font-size: 1.8rem;
@@ -304,41 +302,51 @@
     .cv-sheet.theme-moderno .photo-frame { border-radius: 12px; }
 
     /* =========================================
-       CONFIGURACIÓN DE IMPRESIÓN / EXPORTAR PDF
+       CONFIGURACIÓN DE IMPRESIÓN (SOPORTE EXTRA PARA EDGE)
        ========================================= */
     @page { 
       size: A4; 
-      /* En lugar de margin: 0, usamos un margen de 0 para engañar al navegador,
-         pero le damos un poco de margen al contenido para que no lo recorte */
-      margin: 0; 
+      margin: 0; /* Forzamos 0 para quitar la cabecera */
     }
 
     @media print {
+      /* Forzamos a que los colores de fondo se impriman */
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
       body { 
         background: #fff; 
         margin: 0; 
         padding: 0;
       }
+      
       .toolbar, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo { 
         display: none !important; 
       }
+
       .sheet-wrapper { 
         padding: 0; 
         margin: 0; 
         display: block; 
       }
+
       .cv-sheet {
-        width: 100%;
-        min-height: 100vh;
-        /* Al usar @page margin: 0, el contenido llega a los bordes.
-           Añadimos padding aquí para que el texto no se corte en el PDF final */
-        padding: 10mm 12mm; 
-        box-shadow: none;
-        margin: 0;
+        /* Forzamos a que ocupe el 100% del ancho de la hoja en Edge */
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 100% !important;
+        /* Reducimos el padding un poco para asegurarnos de que no haya desbordamiento */
+        padding: 12mm 14mm !important; 
+        box-shadow: none !important;
+        margin: 0 !important;
       }
+
       .entry, .section, .header, .photo-block { 
         break-inside: avoid; 
       }
+      
       .photo-frame { 
         border-color: var(--primary) !important; 
       }

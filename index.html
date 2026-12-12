@@ -282,6 +282,14 @@
     .cv-sheet.theme-editorial .header-content {
       flex-direction: column-reverse;
     }
+    
+    /* Foto centrada en Editorial (manteniendo el botón de quitar) */
+    .cv-sheet.theme-editorial .photo-block {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 10px auto;
+    }
     .cv-sheet.theme-editorial .contact-row { justify-content: center; }
 
     /* Moderno */
@@ -298,17 +306,25 @@
     .cv-sheet.theme-moderno .photo-frame { border-radius: 12px; }
 
     /* IMPRESIÓN / EXPORTAR A PDF */
-    @page { size: A4; margin: 10mm; }
+    @page { 
+      size: A4; 
+      margin: 0; /* ¡ESTA ES LA CLAVE PARA QUITAR LA CABECERA DEL NAVEGADOR! */
+    }
 
     @media print {
-      body { background: #fff; }
+      body { 
+        background: #fff; 
+        margin: 0;
+        padding: 0;
+      }
       .toolbar, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo { display: none !important; }
-      .sheet-wrapper { padding: 0; }
+      .sheet-wrapper { padding: 0; margin: 0; }
       .cv-sheet {
         width: 100%;
-        min-height: auto;
-        padding: 0;
+        min-height: 100vh;
+        padding: 14mm 16mm; /* Mantenemos los márgenes internos del CV */
         box-shadow: none;
+        margin: 0;
       }
       .entry, .section, .header, .photo-block { break-inside: avoid; }
       .photo-frame { border-color: var(--primary) !important; }
@@ -394,7 +410,6 @@
       </section>
 
       <section class="section">
-        <!-- CORREGIDO: Solo dice "Formación" -->
         <h2 class="section-title" contenteditable="true">Formación</h2>
         <div id="educationList">
           <article class="entry">

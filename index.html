@@ -74,7 +74,7 @@
     .btn-primary { background: #2563eb; color: #fff; font-weight: 600; }
     .btn-primary:hover { background: #1d4ed8; }
 
-    /* Hoja A4 */
+    /* Hoja A4 en pantalla */
     .sheet-wrapper {
       padding: 24px 12px;
       display: flex;
@@ -282,8 +282,6 @@
     .cv-sheet.theme-editorial .header-content {
       flex-direction: column-reverse;
     }
-    
-    /* Foto centrada en Editorial (manteniendo el botón de quitar) */
     .cv-sheet.theme-editorial .photo-block {
       flex-direction: column;
       justify-content: center;
@@ -305,29 +303,45 @@
     }
     .cv-sheet.theme-moderno .photo-frame { border-radius: 12px; }
 
-    /* IMPRESIÓN / EXPORTAR A PDF */
+    /* =========================================
+       CONFIGURACIÓN DE IMPRESIÓN / EXPORTAR PDF
+       ========================================= */
     @page { 
       size: A4; 
-      margin: 0; /* ¡ESTA ES LA CLAVE PARA QUITAR LA CABECERA DEL NAVEGADOR! */
+      /* En lugar de margin: 0, usamos un margen de 0 para engañar al navegador,
+         pero le damos un poco de margen al contenido para que no lo recorte */
+      margin: 0; 
     }
 
     @media print {
       body { 
         background: #fff; 
-        margin: 0;
+        margin: 0; 
         padding: 0;
       }
-      .toolbar, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo { display: none !important; }
-      .sheet-wrapper { padding: 0; margin: 0; }
+      .toolbar, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo { 
+        display: none !important; 
+      }
+      .sheet-wrapper { 
+        padding: 0; 
+        margin: 0; 
+        display: block; 
+      }
       .cv-sheet {
         width: 100%;
         min-height: 100vh;
-        padding: 14mm 16mm; /* Mantenemos los márgenes internos del CV */
+        /* Al usar @page margin: 0, el contenido llega a los bordes.
+           Añadimos padding aquí para que el texto no se corte en el PDF final */
+        padding: 10mm 12mm; 
         box-shadow: none;
         margin: 0;
       }
-      .entry, .section, .header, .photo-block { break-inside: avoid; }
-      .photo-frame { border-color: var(--primary) !important; }
+      .entry, .section, .header, .photo-block { 
+        break-inside: avoid; 
+      }
+      .photo-frame { 
+        border-color: var(--primary) !important; 
+      }
     }
   </style>
 </head>

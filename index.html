@@ -79,6 +79,10 @@
     .btn-word { background: #10b981; color: #fff; font-weight: 600; }
     .btn-word:hover { background: #059669; }
 
+    /* Botones de tamaño de letra */
+    .btn-size { background: #4b5563; color: #fff; font-weight: 600; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+    .btn-size:hover { background: #6b7280; }
+
     /* Hoja A4 en pantalla */
     .sheet-wrapper {
       padding: 24px 12px;
@@ -93,6 +97,9 @@
       padding: 14mm 16mm;
       box-shadow: 0 10px 30px rgba(0,0,0,0.12);
       transition: all 0.25s ease;
+      
+      /* ESTA ES LA BASE DEL TAMAÑO */
+      font-size: 16px; 
     }
 
     /* Campos editables */
@@ -110,9 +117,7 @@
     /* =========================================
        ESTRUCTURA DE CONTENEDOR GENERAL
        ========================================= */
-    .cv-container {
-      width: 100%;
-    }
+    .cv-container { width: 100%; }
 
     /* Cabecera general */
     .header {
@@ -131,14 +136,14 @@
     .header-info { flex: 1; order: 1; }
 
     .name {
-      font-size: 1.8rem;
+      font-size: 1.8em;
       font-weight: 700;
       color: var(--primary);
       margin: 0 0 2px 0;
     }
 
     .role {
-      font-size: 1rem;
+      font-size: 1em;
       font-weight: 600;
       color: var(--accent);
       margin: 0 0 8px 0;
@@ -148,18 +153,12 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.85rem;
+      font-size: 0.85em;
       color: var(--text-muted);
     }
 
     /* Foto de perfil */
-    .photo-block {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      order: 2; /* A la derecha por defecto */
-    }
-
+    .photo-block { display: flex; align-items: center; gap: 12px; order: 2; }
     .oculto { display: none !important; }
 
     .photo-frame {
@@ -175,18 +174,9 @@
       flex-shrink: 0;
     }
 
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: none; }
 
-    .photo-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .photo-controls { display: flex; flex-direction: column; gap: 4px; }
 
     .photo-controls button, .btn-add-photo {
       background: transparent;
@@ -194,17 +184,16 @@
       color: var(--primary);
       padding: 4px 8px;
       border-radius: 5px;
-      font-size: 0.75rem;
+      font-size: 0.75em;
       cursor: pointer;
     }
-
     .photo-controls button:hover, .btn-add-photo:hover { background: rgba(59,130,246,0.08); }
 
     /* Secciones y textos */
     .section { margin-bottom: 14px; }
 
     .section-title {
-      font-size: 0.95rem;
+      font-size: 0.95em;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -225,19 +214,19 @@
       justify-content: space-between;
       gap: 12px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.95em;
     }
 
     .entry-sub {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      font-size: 0.85rem;
+      font-size: 0.85em;
       color: var(--text-muted);
       margin-bottom: 2px;
     }
 
-    .entry-desc { font-size: 0.88rem; margin: 0; }
+    .entry-desc { font-size: 0.88em; margin: 0; }
 
     .remove-btn {
       position: absolute;
@@ -246,7 +235,7 @@
       background: transparent;
       color: #9ca3af;
       border: none;
-      font-size: 0.9rem;
+      font-size: 0.9em;
       cursor: pointer;
       padding: 2px 4px;
       border-radius: 4px;
@@ -259,241 +248,68 @@
       color: var(--primary);
       padding: 4px 8px;
       border-radius: 5px;
-      font-size: 0.8rem;
+      font-size: 0.8em;
       cursor: pointer;
       margin-top: 2px;
     }
     .add-item-btn:hover { background: rgba(59, 130, 246, 0.08); }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
     /* =========================================
-       PLANTILLAS NORMALES (CLÁSICO, EDITORIAL, MODERNO)
+       PLANTILLAS NORMALES
        ========================================= */
-    
-    /* Al no ser creativo, el contenedor es una sola columna */
-    .cv-sheet:not(.theme-creativo) .cv-container {
-      display: block;
-    }
+    .cv-sheet:not(.theme-creativo) .cv-container { display: block; }
+    .cv-sheet:not(.theme-creativo) .sidebar { display: block; width: 100%; background: transparent; padding: 0; }
+    .cv-sheet:not(.theme-creativo) .sidebar .section { display: none; }
+    .cv-sheet:not(.theme-creativo) .skills-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 15px; }
 
-    /* El sidebar solo contiene la cabecera, así que se muestra normal */
-    .cv-sheet:not(.theme-creativo) .sidebar {
-      display: block;
-      width: 100%;
-      background: transparent;
-      padding: 0;
-    }
-
-    /* En las plantillas normales, el aside solo tiene el header */
-    .cv-sheet:not(.theme-creativo) .sidebar .section {
-      display: none; /* Ocultamos las secciones duplicadas del sidebar */
-    }
-
-    .cv-sheet.theme-clasico {
-      --primary: #1e3a8a;
-      --accent: #2563eb;
-      --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    
-    .cv-sheet.theme-editorial {
-      --primary: #3f2e21;
-      --accent: #8c5a3c;
-      --font-body: Georgia, "Times New Roman", serif;
-    }
-    
-    .cv-sheet.theme-editorial .header-content { 
-      flex-direction: column-reverse; 
-      justify-content: center;
-    }
-    .cv-sheet.theme-editorial .header-info { 
-      order: 1;
-      text-align: center;
-    }
-    .cv-sheet.theme-editorial .photo-block {
-      order: 2;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto 10px auto;
-    }
+    .cv-sheet.theme-clasico { --primary: #1e3a8a; --accent: #2563eb; --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .cv-sheet.theme-editorial { --primary: #3f2e21; --accent: #8c5a3c; --font-body: Georgia, "Times New Roman", serif; }
+    .cv-sheet.theme-editorial .header-content { flex-direction: column-reverse; justify-content: center; }
+    .cv-sheet.theme-editorial .header-info { order: 1; text-align: center; }
+    .cv-sheet.theme-editorial .photo-block { order: 2; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto 10px auto; }
     .cv-sheet.theme-editorial .contact-row { justify-content: center; }
-
-    .cv-sheet.theme-moderno {
-      --primary: #0f766e;
-      --accent: #0d9488;
-      --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
-    }
-    .cv-sheet.theme-moderno .header {
-      border-left: 6px solid var(--primary);
-      border-bottom: none;
-      padding-left: 14px;
-    }
+    .cv-sheet.theme-moderno { --primary: #0f766e; --accent: #0d9488; --font-body: "Inter", "Segoe UI", system-ui, sans-serif; }
+    .cv-sheet.theme-moderno .header { border-left: 6px solid var(--primary); border-bottom: none; padding-left: 14px; }
     .cv-sheet.theme-moderno .photo-frame { border-radius: 12px; }
 
-    /* La caja de Habilidades/Idiomas en plantillas normales va al final */
-    .cv-sheet:not(.theme-creativo) .skills-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 15px;
-    }
-
-
     /* =========================================
-       NUEVA PLANTILLA: CREATIVO (BARRA LATERAL)
+       PLANTILLA CREATIVO
        ========================================= */
     .cv-sheet.theme-creativo {
-      --primary: #8c5a6b;
-      --accent: #d4a3b3;
-      --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      padding: 0;
-      display: flex;
-      flex-direction: row;
-      overflow: hidden;
+      --primary: #8c5a6b; --accent: #d4a3b3; --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 0; display: flex; flex-direction: row; overflow: hidden;
     }
-
-    .cv-sheet.theme-creativo .cv-container {
-      display: flex;
-      flex-direction: row;
-      width: 100%;
-      height: 100%;
-      min-height: 297mm;
-    }
-
-    .cv-sheet.theme-creativo .sidebar {
-      width: 32%;
-      background-color: var(--primary);
-      color: #ffffff;
-      padding: 20mm 8mm;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    
-    .cv-sheet.theme-creativo .header {
-      border: none;
-      padding: 0;
-      margin: 0;
-      text-align: center;
-    }
-
-    .cv-sheet.theme-creativo .header-content {
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .cv-sheet.theme-creativo .photo-block {
-      order: 1;
-      flex-direction: column;
-      margin-bottom: 5px;
-    }
-
-    .cv-sheet.theme-creativo .header-info { 
-      order: 2;
-      text-align: center; 
-    }
-
-    .cv-sheet.theme-creativo .name {
-      color: #ffffff;
-      font-size: 1.8rem;
-      margin-bottom: 5px;
-    }
-
-    .cv-sheet.theme-creativo .role {
-      color: #f3f4f6;
-      font-size: 1rem;
-    }
-
-    .cv-sheet.theme-creativo .contact-row {
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.8rem;
-      color: #e5e7eb;
-      margin-top: 15px;
-    }
-
+    .cv-sheet.theme-creativo .cv-container { display: flex; flex-direction: row; width: 100%; height: 100%; min-height: 297mm; }
+    .cv-sheet.theme-creativo .sidebar { width: 32%; background-color: var(--primary); color: #ffffff; padding: 20mm 8mm; display: flex; flex-direction: column; gap: 20px; }
+    .cv-sheet.theme-creativo .header { border: none; padding: 0; margin: 0; text-align: center; }
+    .cv-sheet.theme-creativo .header-content { flex-direction: column; gap: 15px; }
+    .cv-sheet.theme-creativo .photo-block { order: 1; flex-direction: column; margin-bottom: 5px; }
+    .cv-sheet.theme-creativo .header-info { order: 2; text-align: center; }
+    .cv-sheet.theme-creativo .name { color: #ffffff; margin-bottom: 5px; }
+    .cv-sheet.theme-creativo .role { color: #f3f4f6; }
+    .cv-sheet.theme-creativo .contact-row { flex-direction: column; align-items: center; gap: 5px; color: #e5e7eb; margin-top: 15px; }
     .cv-sheet.theme-creativo .contact-row span { display: block; }
-
-    .cv-sheet.theme-creativo .photo-frame {
-      width: 120px;
-      height: 120px;
-      border: 4px solid #ffffff;
-    }
-
-    .cv-sheet.theme-creativo .photo-controls button,
-    .cv-sheet.theme-creativo .btn-add-photo {
-      color: #ffffff;
-      border-color: #ffffff;
-    }
-
-    /* En creativo, el contenedor de habilidades va a la barra lateral */
-    .cv-sheet.theme-creativo .skills-container {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      color: #ffffff;
-    }
-
-    .cv-sheet.theme-creativo .skills-container .section-title {
-      color: #ffffff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-    }
-
-    .cv-sheet.theme-creativo .skills-container .entry-desc {
-      color: #f3f4f6;
-      font-size: 0.85rem;
-    }
-
-    .cv-sheet.theme-creativo .main-content {
-      width: 68%;
-      padding: 20mm 12mm;
-      background-color: var(--bg-sheet);
-    }
-
-    .cv-sheet.theme-creativo .main-content .section-title {
-      color: #333;
-      border-bottom: 2px solid #333;
-      font-size: 1.1rem;
-      text-transform: none;
-      letter-spacing: normal;
-      margin-top: 10px;
-    }
-
+    .cv-sheet.theme-creativo .photo-frame { width: 120px; height: 120px; border: 4px solid #ffffff; }
+    .cv-sheet.theme-creativo .photo-controls button, .cv-sheet.theme-creativo .btn-add-photo { color: #ffffff; border-color: #ffffff; }
+    .cv-sheet.theme-creativo .skills-container { display: flex; flex-direction: column; gap: 20px; color: #ffffff; }
+    .cv-sheet.theme-creativo .skills-container .section-title { color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.4); margin-bottom: 12px; }
+    .cv-sheet.theme-creativo .skills-container .entry-desc { color: #f3f4f6; }
+    .cv-sheet.theme-creativo .main-content { width: 68%; padding: 20mm 12mm; background-color: var(--bg-sheet); }
+    .cv-sheet.theme-creativo .main-content .section-title { color: #333; border-bottom: 2px solid #333; text-transform: none; letter-spacing: normal; margin-top: 10px; }
     .cv-sheet.theme-creativo .main-content .entry-header { color: #8c5a6b; }
-
-    .cv-sheet.theme-creativo .main-content .entry-sub {
-      color: #666;
-      font-size: 0.85rem;
-    }
+    .cv-sheet.theme-creativo .main-content .entry-sub { color: #666; }
 
     /* IMPRESIÓN / EXPORTAR A PDF */
     @page { size: A4; margin: 0; }
 
     @media print {
       body { background: #fff; margin: 0; padding: 0; }
-      .toolbar, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo { display: none !important; }
+      .toolbar, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo, .btn-size { display: none !important; }
       .sheet-wrapper { padding: 0; margin: 0; display: block; }
-      .cv-sheet {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-height: 100% !important;
-        box-shadow: none !important;
-        margin: 0 !important;
-      }
+      .cv-sheet { width: 100% !important; max-width: 100% !important; min-height: 100% !important; box-shadow: none !important; margin: 0 !important; }
       .cv-sheet.theme-creativo { padding: 0 !important; }
       .cv-sheet.theme-creativo .cv-container { display: flex !important; }
-      .cv-sheet.theme-creativo .sidebar {
-        background-color: #8c5a6b !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      .cv-sheet.theme-creativo .sidebar { background-color: #8c5a6b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .entry, .section, .header, .photo-block { break-inside: avoid; }
       .photo-frame { border-color: #ffffff !important; }
     }
@@ -512,6 +328,12 @@
     </div>
 
     <div class="toolbar-group">
+      <span style="font-size: 0.9rem; color: #d1d5db; margin-right: 4px;">Tamaño texto:</span>
+      <button class="btn-size" type="button" onclick="adjustFontSize(-1)" title="Reducir texto">A-</button>
+      <button class="btn-size" type="button" onclick="adjustFontSize(1)" title="Aumentar texto">A+</button>
+    </div>
+
+    <div class="toolbar-group">
       <button class="btn-secondary" type="button" onclick="resetDemo()">Restaurar ejemplo</button>
       <button class="btn-word" type="button" onclick="exportarWord()">Exportar a Word</button>
       <button class="btn-primary" type="button" onclick="window.print()">Exportar a PDF</button>
@@ -523,7 +345,6 @@
       
       <div class="cv-container">
         
-        <!-- BARRA LATERAL (Solo tiene la cabecera y, en modo creativo, se le inyectan las habilidades) -->
         <aside class="sidebar">
           
           <header class="header">
@@ -607,7 +428,6 @@
             <button class="add-item-btn" type="button" onclick="addEducation()">+ Añadir formación</button>
           </section>
 
-          <!-- NUEVA CAJA DE HABILIDADES E IDIOMAS (Aquí en el flujo normal, va al final) -->
           <div class="skills-container">
             <section class="section">
               <h2 class="section-title" contenteditable="true">Habilidades</h2>
@@ -630,30 +450,38 @@
   </div>
 
   <script>
+    // --- CONTROL DE TAMAÑO DE LETRA ---
+    let currentFontSize = 16; // Base inicial en píxeles
+    const cvSheet = document.getElementById("cvSheet");
+
+    function adjustFontSize(change) {
+      currentFontSize += change;
+      if (currentFontSize < 11) currentFontSize = 11;
+      if (currentFontSize > 24) currentFontSize = 24;
+      cvSheet.style.fontSize = currentFontSize + "px";
+    }
+
     // --- CAMBIO DE TEMA ---
     function changeTheme(themeClass) {
-      const sheet = document.getElementById("cvSheet");
-      const sidebar = sheet.querySelector(".sidebar");
-      const skillsContainer = sheet.querySelector(".skills-container");
+      const sidebar = cvSheet.querySelector(".sidebar");
+      const skillsContainer = cvSheet.querySelector(".skills-container");
 
-      sheet.classList.remove("theme-clasico", "theme-editorial", "theme-moderno", "theme-creativo");
-      sheet.classList.add(themeClass);
+      cvSheet.classList.remove("theme-clasico", "theme-editorial", "theme-moderno", "theme-creativo");
+      cvSheet.classList.add(themeClass);
 
-      // Magia: Si es creativo, movemos las habilidades al sidebar. Si no, las dejamos en el flujo normal.
       if (themeClass === 'theme-creativo') {
         sidebar.appendChild(skillsContainer);
       } else {
-        sheet.querySelector(".main-content").appendChild(skillsContainer);
+        cvSheet.querySelector(".main-content").appendChild(skillsContainer);
       }
     }
 
     // --- EXPORTAR A WORD ---
     function exportarWord() {
-      const cvOriginal = document.getElementById("cvSheet");
-      const cvClon = cvOriginal.cloneNode(true);
+      const cvClon = cvSheet.cloneNode(true);
 
-      const botonesAEliminar = cvClon.querySelectorAll('.remove-btn, .add-item-btn, .photo-controls, .btn-add-photo');
-      botonesAEliminar.forEach(btn => btn.remove());
+      const elementosAEliminar = cvClon.querySelectorAll('.remove-btn, .add-item-btn, .photo-controls, .btn-add-photo, .btn-size');
+      elementosAEliminar.forEach(el => el.remove());
 
       const photoBlock = cvClon.querySelector('.photo-block');
       if (photoBlock && photoBlock.classList.contains('oculto')) {
@@ -661,25 +489,23 @@
       }
 
       let wordContent = "";
-      if (cvOriginal.classList.contains("theme-creativo")) {
+      if (cvSheet.classList.contains("theme-creativo")) {
         wordContent = `
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
-              <td style="width: 30%; background-color: #8c5a6b; color: white; padding: 20px; vertical-align: top;">
+              <td style="width: 30%; background-color: #8c5a6b; color: white; padding: 20px; vertical-align: top; font-size: ${currentFontSize}px;">
                 ${cvClon.querySelector('.sidebar').innerHTML}
               </td>
-              <td style="width: 70%; padding: 20px; vertical-align: top;">
+              <td style="width: 70%; padding: 20px; vertical-align: top; font-size: ${currentFontSize}px;">
                 ${cvClon.querySelector('.main-content').innerHTML}
               </td>
             </tr>
           </table>
         `;
       } else {
-        // Para las normales, respetamos el orden visual (cabecera, contenido, habilidades)
         const headerContent = cvClon.querySelector('.header').outerHTML;
         const mainContent = cvClon.querySelector('.main-content').innerHTML;
-        
-        wordContent = headerContent + mainContent;
+        wordContent = `<div style="font-family: Arial, sans-serif; font-size: ${currentFontSize}px;">${headerContent} ${mainContent}</div>`;
       }
 
       const htmlContent = `
@@ -688,16 +514,15 @@
           <meta charset="utf-8">
           <title>Curriculum</title>
           <style>
-            body { font-family: Arial, sans-serif; color: #333; }
+            body { margin: 0; padding: 0; }
             .header { border-bottom: 2pt solid #1e3a8a; padding-bottom: 10pt; margin-bottom: 15pt; }
-            .name { font-size: 20pt; color: #1e3a8a; margin: 0; font-weight: bold; }
-            .role { font-size: 12pt; color: #3b82f6; margin: 5pt 0; }
-            .contact-row { font-size: 10pt; color: #666; }
-            .section-title { font-size: 12pt; color: #1e3a8a; text-transform: uppercase; border-bottom: 1pt solid #ccc; margin-top: 15pt; margin-bottom: 10pt; font-weight: bold; }
-            .entry-header { font-weight: bold; font-size: 11pt; margin-bottom: 2pt; }
-            .entry-sub { font-size: 10pt; color: #666; margin-bottom: 5pt; }
-            .entry-desc { font-size: 10pt; margin-bottom: 10pt; }
-            /* En Word, usamos tabla para las habilidades finales */
+            .name { font-size: 1.8em; color: #1e3a8a; margin: 0; font-weight: bold; }
+            .role { font-size: 1em; color: #3b82f6; margin: 5pt 0; }
+            .contact-row { font-size: 0.85em; color: #666; }
+            .section-title { font-size: 0.95em; color: #1e3a8a; text-transform: uppercase; border-bottom: 1pt solid #ccc; margin-top: 15pt; margin-bottom: 10pt; font-weight: bold; }
+            .entry-header { font-weight: bold; font-size: 0.95em; margin-bottom: 2pt; }
+            .entry-sub { font-size: 0.85em; color: #666; margin-bottom: 5pt; }
+            .entry-desc { font-size: 0.88em; margin-bottom: 10pt; }
             .skills-container { display: table; width: 100%; margin-top: 20px; }
             .skills-container .section { display: table-cell; width: 50%; padding-right: 10px; }
           </style>

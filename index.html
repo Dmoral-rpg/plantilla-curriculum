@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generador de Currículum (HTML a PDF y Word)</title>
+  <title>Generador de Currículum (HTML a PDF y Word .docx)</title>
   
   <style>
     :root {
@@ -97,8 +97,6 @@
       padding: 14mm 16mm;
       box-shadow: 0 10px 30px rgba(0,0,0,0.12);
       transition: all 0.25s ease;
-      
-      /* ESTA ES LA BASE DEL TAMAÑO */
       font-size: 16px; 
     }
 
@@ -119,7 +117,6 @@
        ========================================= */
     .cv-container { width: 100%; }
 
-    /* Cabecera general */
     .header {
       border-bottom: 2px solid var(--primary);
       padding-bottom: 10px;
@@ -335,7 +332,7 @@
 
     <div class="toolbar-group">
       <button class="btn-secondary" type="button" onclick="resetDemo()">Restaurar ejemplo</button>
-      <button class="btn-word" type="button" onclick="exportarWord()">Exportar a Word</button>
+      <button class="btn-word" type="button" onclick="exportarWord()">Exportar a Word (.docx)</button>
       <button class="btn-primary" type="button" onclick="window.print()">Exportar a PDF</button>
     </div>
   </div>
@@ -379,14 +376,14 @@
 
         <div class="main-content">
           
-          <section class="section">
+          <section class="section" id="profileSection">
             <h2 class="section-title" contenteditable="true">Perfil profesional</h2>
             <p class="entry-desc" contenteditable="true">
               Trabajador responsable y puntual con experiencia en... Busco un puesto estable donde aplicar mis conocimientos y seguir aprendiendo. Capacidad para trabajar en equipo y adaptarme a turnos.
             </p>
           </section>
 
-          <section class="section">
+          <section class="section" id="experienceSection">
             <h2 class="section-title" contenteditable="true">Experiencia laboral</h2>
             <div id="experienceList">
               <article class="entry">
@@ -407,7 +404,7 @@
             <button class="add-item-btn" type="button" onclick="addExperience()">+ Añadir experiencia</button>
           </section>
 
-          <section class="section">
+          <section class="section" id="educationSection">
             <h2 class="section-title" contenteditable="true">Formación</h2>
             <div id="educationList">
               <article class="entry">
@@ -429,14 +426,14 @@
           </section>
 
           <div class="skills-container">
-            <section class="section">
+            <section class="section" id="skillsSection">
               <h2 class="section-title" contenteditable="true">Habilidades</h2>
               <p class="entry-desc" contenteditable="true">
                 Puntualidad, trabajo en equipo, manejo de herramientas, atención al público...
               </p>
             </section>
 
-            <section class="section">
+            <section class="section" id="languagesSection">
               <h2 class="section-title" contenteditable="true">Idiomas</h2>
               <p class="entry-desc" contenteditable="true">
                 Español (Nativo), Inglés (Básico)
@@ -450,8 +447,36 @@
   </div>
 
   <script>
+    // --- CONFIGURACIÓN DE TEMAS ---
+    const THEME_CONFIG = {
+      "theme-clasico": {
+        primary: "1E3A8A",
+        accent: "2563EB",
+        font: "Calibri",
+        align: "left"
+      },
+      "theme-editorial": {
+        primary: "3F2E21",
+        accent: "8C5A3C",
+        font: "Georgia",
+        align: "center"
+      },
+      "theme-moderno": {
+        primary: "0F766E",
+        accent: "0D9488",
+        font: "Calibri",
+        align: "left"
+      },
+      "theme-creativo": {
+        primary: "8C5A6B",
+        accent: "D4A3B3",
+        font: "Calibri",
+        align: "center"
+      }
+    };
+
     // --- CONTROL DE TAMAÑO DE LETRA ---
-    let currentFontSize = 16; // Base inicial en píxeles
+    let currentFontSize = 16;
     const cvSheet = document.getElementById("cvSheet");
 
     function adjustFontSize(change) {
@@ -469,75 +494,686 @@
       cvSheet.classList.remove("theme-clasico", "theme-editorial", "theme-moderno", "theme-creativo");
       cvSheet.classList.add(themeClass);
 
-      if (themeClass === 'theme-creativo') {
+      if (themeClass === "theme-creativo") {
         sidebar.appendChild(skillsContainer);
       } else {
         cvSheet.querySelector(".main-content").appendChild(skillsContainer);
       }
     }
 
-    // --- EXPORTAR A WORD ---
-    function exportarWord() {
-      const cvClon = cvSheet.cloneNode(true);
+    function getActiveThemeKey() {
+      for (const key of Object.keys(THEME_CONFIG)) {
+        if (cvSheet.classList.contains(key)) return key;
+      }
+      return "theme-clasico";
+    }
 
-      const elementosAEliminar = cvClon.querySelectorAll('.remove-btn, .add-item-btn, .photo-controls, .btn-add-photo, .btn-size');
-      elementosAEliminar.forEach(el => el.remove());
+    // =========================================================================
+    // EMPAQUETADOR ZIP SIN DEPENDENCIAS EXTERNAS (PARA GENERAR .DOCX REAL)
+    // =========================================================================
+    const CRC_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[i] = c;
+      }
+      return table;
+    })();
 
-      const photoBlock = cvClon.querySelector('.photo-block');
-      if (photoBlock && photoBlock.classList.contains('oculto')) {
-        photoBlock.remove();
+    function crc32(bytes) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function createZipBlob(files) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const file of files) {
+        const nameBytes = encoder.encode(file.name);
+        const dataBytes = typeof file.data === "string" ? encoder.encode(file.data) : file.data;
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        // Local File Header (30 bytes + name)
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true); // signature
+        lv.setUint16(4, 20, true);         // version needed
+        lv.setUint16(6, 0x0800, true);     // UTF-8 flag
+        lv.setUint16(8, 0, true);          // compression: STORE (0)
+        lv.setUint16(10, 0, true);         // mod time
+        lv.setUint16(12, 0x0021, true);    // mod date
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, dataBytes);
+
+        // Central Directory Header (46 bytes + name)
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x0021, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + size;
       }
 
-      let wordContent = "";
-      if (cvSheet.classList.contains("theme-creativo")) {
-        wordContent = `
-          <table style="width: 100%; border-collapse: collapse;">
-            <tr>
-              <td style="width: 30%; background-color: #8c5a6b; color: white; padding: 20px; vertical-align: top; font-size: ${currentFontSize}px;">
-                ${cvClon.querySelector('.sidebar').innerHTML}
-              </td>
-              <td style="width: 70%; padding: 20px; vertical-align: top; font-size: ${currentFontSize}px;">
-                ${cvClon.querySelector('.main-content').innerHTML}
-              </td>
-            </tr>
-          </table>
+      const centralStart = offset;
+      let centralSize = 0;
+      for (const c of centralParts) centralSize += c.length;
+
+      // End of Central Directory Record (22 bytes)
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, centralStart, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob(
+        [...localParts, ...centralParts, eocd],
+        { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }
+      );
+    }
+
+    // =========================================================================
+    // GENERADOR DE XML OPENXML (.DOCX) COMPATIBLE CON GOOGLE DOCS Y WORD
+    // =========================================================================
+    function xmlEscape(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    function cleanText(el) {
+      if (!el) return "";
+      return el.innerText.replace(/\r?\n+/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function cleanMultilineText(el) {
+      if (!el) return [];
+      return el.innerText
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean);
+    }
+
+    // Helper para crear un párrafo WordprocessingML (<w:p>)
+    function wParagraph(runsXml, opts = {}) {
+      const align = opts.align ? `<w:jc w:val="${opts.align}"/>` : "";
+      const spaceBefore = opts.before !== undefined ? opts.before : 0;
+      const spaceAfter = opts.after !== undefined ? opts.after : 80;
+      const lineSpacing = opts.line || 260;
+
+      let borders = "";
+      if (opts.borderBottom) {
+        borders += `<w:bottom w:val="single" w:sz="${opts.borderSize || 12}" w:space="4" w:color="${opts.borderBottom}"/>`;
+      }
+      if (opts.borderLeft) {
+        borders += `<w:left w:val="single" w:sz="${opts.borderSize || 24}" w:space="8" w:color="${opts.borderLeft}"/>`;
+      }
+      const pBdr = borders ? `<w:pBdr>${borders}</w:pBdr>` : "";
+
+      let tabs = "";
+      if (opts.rightTab) {
+        tabs = `<w:tabs><w:tab w:val="right" w:pos="${opts.rightTab}"/></w:tabs>`;
+      }
+
+      return `
+        <w:p>
+          <w:pPr>
+            ${align}
+            ${pBdr}
+            ${tabs}
+            <w:spacing w:before="${spaceBefore}" w:after="${spaceAfter}" w:line="${lineSpacing}" w:lineRule="auto"/>
+          </w:pPr>
+          ${runsXml}
+        </w:p>
+      `;
+    }
+
+    function wRun(text, opts = {}) {
+      const font = opts.font || "Calibri";
+      const halfPts = Math.round((opts.sizePt || 11) * 2);
+      const color = opts.color ? `<w:color w:val="${opts.color}"/>` : "";
+      const bold = opts.bold ? "<w:b/>" : "";
+      const italic = opts.italic ? "<w:i/>" : "";
+
+      return `
+        <w:r>
+          <w:rPr>
+            <w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>
+            ${bold}
+            ${italic}
+            ${color}
+            <w:sz w:val="${halfPts}"/>
+            <w:szCs w:val="${halfPts}"/>
+          </w:rPr>
+          <w:t xml:space="preserve">${xmlEscape(text)}</w:t>
+        </w:r>
+      `;
+    }
+
+    function dataUrlToUint8Array(dataUrl) {
+      const match = /^data:(image\/(png|jpeg|jpg));base64,(.+)$/i.exec(dataUrl || "");
+      if (!match) return null;
+      const mime = match[1].toLowerCase();
+      const ext = mime === "image/png" ? "png" : "jpeg";
+      const binary = atob(match[3]);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return { bytes, ext, mime };
+    }
+
+    function wImageParagraph(rId, widthPx, heightPx, align = "center") {
+      // 1 px ≈ 9525 EMUs
+      const cx = Math.round(widthPx * 9525);
+      const cy = Math.round(heightPx * 9525);
+      return `
+        <w:p>
+          <w:pPr>
+            <w:jc w:val="${align}"/>
+            <w:spacing w:before="0" w:after="100"/>
+          </w:pPr>
+          <w:r>
+            <w:drawing>
+              <wp:inline distT="0" distB="0" distL="0" distR="0"
+                xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+                <wp:extent cx="${cx}" cy="${cy}"/>
+                <wp:docPr id="1" name="FotoPerfil"/>
+                <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+                  <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                    <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                      <pic:nvPicPr>
+                        <pic:cNvPr id="0" name="profile.${rId}"/>
+                        <pic:cNvPicPr/>
+                      </pic:nvPicPr>
+                      <pic:blipFill>
+                        <a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/>
+                        <a:stretch><a:fillRect/></a:stretch>
+                      </pic:blipFill>
+                      <pic:spPr>
+                        <a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm>
+                        <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                      </pic:spPr>
+                    </pic:pic>
+                  </a:graphicData>
+                </a:graphic>
+              </wp:inline>
+            </w:drawing>
+          </w:r>
+        </w:p>
+      `;
+    }
+
+    function collectEntries(containerId) {
+      const list = document.getElementById(containerId);
+      if (!list) return [];
+      return Array.from(list.querySelectorAll(".entry")).map(entry => {
+        const headerSpans = entry.querySelectorAll(".entry-header span");
+        const subSpans = entry.querySelectorAll(".entry-sub span");
+        const descEl = entry.querySelector(".entry-desc");
+        return {
+          title: cleanText(headerSpans[0]),
+          date: cleanText(headerSpans[1]),
+          org: cleanText(subSpans[0]),
+          city: cleanText(subSpans[1]),
+          descLines: cleanMultilineText(descEl)
+        };
+      });
+    }
+
+    function buildSectionXml(title, entries, opts) {
+      const { primary, font, basePt, rightTab, titleColor, borderColor, headerColor, subColor, bodyColor } = opts;
+      let xml = wParagraph(
+        wRun(title.toUpperCase(), { font, sizePt: basePt * 0.95, bold: true, color: titleColor || primary }),
+        { before: 140, after: 70, borderBottom: borderColor || "D1D5DB", borderSize: 6 }
+      );
+
+      for (const item of entries) {
+        if (item.title || item.date) {
+          const runs = wRun(item.title, { font, sizePt: basePt * 0.95, bold: true, color: headerColor || "111827" })
+            + (item.date ? `<w:r><w:tab/></w:r>` + wRun(item.date, { font, sizePt: basePt * 0.9, bold: true, color: headerColor || "111827" }) : "");
+          xml += wParagraph(runs, { before: 40, after: 20, rightTab });
+        }
+        if (item.org || item.city) {
+          const runs = wRun(item.org, { font, sizePt: basePt * 0.85, italic: true, color: subColor || "4B5563" })
+            + (item.city ? `<w:r><w:tab/></w:r>` + wRun(item.city, { font, sizePt: basePt * 0.85, color: subColor || "4B5563" }) : "");
+          xml += wParagraph(runs, { before: 0, after: 30, rightTab });
+        }
+        for (const line of item.descLines) {
+          xml += wParagraph(
+            wRun(line, { font, sizePt: basePt * 0.88, color: bodyColor || "1F2937" }),
+            { before: 0, after: 70 }
+          );
+        }
+      }
+      return xml;
+    }
+
+    function exportarWord() {
+      const themeKey = getActiveThemeKey();
+      const cfg = THEME_CONFIG[themeKey];
+      const basePt = Math.round(currentFontSize * 0.75 * 10) / 10; // px -> pt aproximado
+
+      // Extraer datos actuales del CV
+      const name = cleanText(cvSheet.querySelector(".name"));
+      const role = cleanText(cvSheet.querySelector(".role"));
+      const contacts = Array.from(cvSheet.querySelectorAll(".contact-row span"))
+        .map(s => cleanText(s))
+        .filter(Boolean);
+
+      const profileSec = document.getElementById("profileSection");
+      const profileTitle = cleanText(profileSec.querySelector(".section-title"));
+      const profileLines = cleanMultilineText(profileSec.querySelector(".entry-desc"));
+
+      const expSec = document.getElementById("experienceSection");
+      const expTitle = cleanText(expSec.querySelector(".section-title"));
+      const expEntries = collectEntries("experienceList");
+
+      const eduSec = document.getElementById("educationSection");
+      const eduTitle = cleanText(eduSec.querySelector(".section-title"));
+      const eduEntries = collectEntries("educationList");
+
+      const skillsSec = document.getElementById("skillsSection");
+      const skillsTitle = cleanText(skillsSec.querySelector(".section-title"));
+      const skillsLines = cleanMultilineText(skillsSec.querySelector(".entry-desc"));
+
+      const langSec = document.getElementById("languagesSection");
+      const langTitle = cleanText(langSec.querySelector(".section-title"));
+      const langLines = cleanMultilineText(langSec.querySelector(".entry-desc"));
+
+      // Comprobar si hay imagen cargada
+      const photoBlock = document.getElementById("photoBlock");
+      const imgEl = document.getElementById("profilePhoto");
+      let imgData = null;
+      if (imgEl && imgEl.src && !photoBlock.classList.contains("oculto")) {
+        imgData = dataUrlToUint8Array(imgEl.src);
+      }
+
+      const isCreative = themeKey === "theme-creativo";
+      let bodyXml = "";
+
+      if (isCreative) {
+        // Diseño de dos columnas mediante tabla Word real
+        // Ancho útil A4 con márgenes estrechos: 10800 dxa (3450 izquierda + 7350 derecha)
+        let leftXml = "";
+        if (imgData) {
+          leftXml += wImageParagraph("rId4", 95, 95, "center");
+        }
+        leftXml += wParagraph(
+          wRun(name, { font: cfg.font, sizePt: basePt * 1.55, bold: true, color: "FFFFFF" }),
+          { align: "center", before: 40, after: 40 }
+        );
+        if (role) {
+          leftXml += wParagraph(
+            wRun(role, { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: "F3F4F6" }),
+            { align: "center", before: 0, after: 120 }
+          );
+        }
+        for (const c of contacts) {
+          leftXml += wParagraph(
+            wRun(c, { font: cfg.font, sizePt: basePt * 0.82, color: "F3F4F6" }),
+            { align: "center", before: 0, after: 35 }
+          );
+        }
+
+        // Habilidades e Idiomas en columna izquierda
+        leftXml += wParagraph(
+          wRun(skillsTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.9, bold: true, color: "FFFFFF" }),
+          { before: 180, after: 60, borderBottom: "D4A3B3", borderSize: 6 }
+        );
+        for (const line of skillsLines) {
+          leftXml += wParagraph(
+            wRun(line, { font: cfg.font, sizePt: basePt * 0.85, color: "FFFFFF" }),
+            { before: 0, after: 60 }
+          );
+        }
+
+        leftXml += wParagraph(
+          wRun(langTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.9, bold: true, color: "FFFFFF" }),
+          { before: 140, after: 60, borderBottom: "D4A3B3", borderSize: 6 }
+        );
+        for (const line of langLines) {
+          leftXml += wParagraph(
+            wRun(line, { font: cfg.font, sizePt: basePt * 0.85, color: "FFFFFF" }),
+            { before: 0, after: 60 }
+          );
+        }
+
+        // Columna derecha (contenido principal)
+        let rightXml = "";
+        rightXml += wParagraph(
+          wRun(profileTitle, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: "1F2937" }),
+          { before: 0, after: 60, borderBottom: "333333", borderSize: 8 }
+        );
+        for (const line of profileLines) {
+          rightXml += wParagraph(
+            wRun(line, { font: cfg.font, sizePt: basePt * 0.88, color: "1F2937" }),
+            { before: 0, after: 80 }
+          );
+        }
+
+        rightXml += buildSectionXml(expTitle, expEntries, {
+          primary: cfg.primary,
+          font: cfg.font,
+          basePt,
+          rightTab: 6900,
+          titleColor: "1F2937",
+          borderColor: "333333",
+          headerColor: cfg.primary,
+          subColor: "4B5563",
+          bodyColor: "1F2937"
+        });
+
+        rightXml += buildSectionXml(eduTitle, eduEntries, {
+          primary: cfg.primary,
+          font: cfg.font,
+          basePt,
+          rightTab: 6900,
+          titleColor: "1F2937",
+          borderColor: "333333",
+          headerColor: cfg.primary,
+          subColor: "4B5563",
+          bodyColor: "1F2937"
+        });
+
+        bodyXml = `
+          <w:tbl>
+            <w:tblPr>
+              <w:tblW w:w="10800" w:type="dxa"/>
+              <w:tblBorders>
+                <w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+              </w:tblBorders>
+            </w:tblPr>
+            <w:tblGrid>
+              <w:gridCol w:w="3450"/>
+              <w:gridCol w:w="7350"/>
+            </w:tblGrid>
+            <w:tr>
+              <w:tc>
+                <w:tcPr>
+                  <w:tcW w:w="3450" w:type="dxa"/>
+                  <w:shd w:val="clear" w:color="auto" w:fill="${cfg.primary}"/>
+                  <w:tcMar>
+                    <w:top w:w="280" w:type="dxa"/>
+                    <w:left w:w="220" w:type="dxa"/>
+                    <w:bottom w:w="280" w:type="dxa"/>
+                    <w:right w:w="220" w:type="dxa"/>
+                  </w:tcMar>
+                </w:tcPr>
+                ${leftXml}
+              </w:tc>
+              <w:tc>
+                <w:tcPr>
+                  <w:tcW w:w="7350" w:type="dxa"/>
+                  <w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/>
+                  <w:tcMar>
+                    <w:top w:w="280" w:type="dxa"/>
+                    <w:left w:w="260" w:type="dxa"/>
+                    <w:bottom w:w="280" w:type="dxa"/>
+                    <w:right w:w="220" w:type="dxa"/>
+                  </w:tcMar>
+                </w:tcPr>
+                ${rightXml}
+              </w:tc>
+            </w:tr>
+          </w:tbl>
         `;
       } else {
-        const headerContent = cvClon.querySelector('.header').outerHTML;
-        const mainContent = cvClon.querySelector('.main-content').innerHTML;
-        wordContent = `<div style="font-family: Arial, sans-serif; font-size: ${currentFontSize}px;">${headerContent} ${mainContent}</div>`;
+        // Plantillas de 1 columna (Clásico, Editorial, Moderno)
+        // Ancho útil A4 con márgenes estándar: 9638 dxa
+        const RIGHT_TAB = 9638;
+
+        if (imgData && themeKey === "theme-editorial") {
+          bodyXml += wImageParagraph("rId4", 85, 85, "center");
+        }
+
+        const headerOpts = {
+          align: cfg.align,
+          before: 0,
+          after: 30,
+          borderLeft: themeKey === "theme-moderno" ? cfg.primary : null,
+          borderSize: 24
+        };
+
+        bodyXml += wParagraph(
+          wRun(name, { font: cfg.font, sizePt: basePt * 1.75, bold: true, color: cfg.primary }),
+          headerOpts
+        );
+
+        if (role) {
+          bodyXml += wParagraph(
+            wRun(role, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: cfg.accent }),
+            {
+              align: cfg.align,
+              before: 0,
+              after: 50,
+              borderLeft: themeKey === "theme-moderno" ? cfg.primary : null,
+              borderSize: 24
+            }
+          );
+        }
+
+        if (contacts.length > 0) {
+          bodyXml += wParagraph(
+            wRun(contacts.join("   •   "), { font: cfg.font, sizePt: basePt * 0.85, color: "4B5563" }),
+            {
+              align: cfg.align,
+              before: 0,
+              after: 140,
+              borderBottom: themeKey !== "theme-moderno" ? cfg.primary : null,
+              borderLeft: themeKey === "theme-moderno" ? cfg.primary : null,
+              borderSize: themeKey === "theme-moderno" ? 24 : 12
+            }
+          );
+        }
+
+        if (imgData && themeKey !== "theme-editorial") {
+          bodyXml += wImageParagraph("rId4", 80, 80, "left");
+        }
+
+        // Perfil profesional
+        bodyXml += wParagraph(
+          wRun(profileTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: cfg.primary }),
+          { before: 80, after: 60, borderBottom: "D1D5DB", borderSize: 6 }
+        );
+        for (const line of profileLines) {
+          bodyXml += wParagraph(
+            wRun(line, { font: cfg.font, sizePt: basePt * 0.88, color: "1F2937" }),
+            { before: 0, after: 80 }
+          );
+        }
+
+        // Experiencia y Formación
+        bodyXml += buildSectionXml(expTitle, expEntries, {
+          primary: cfg.primary,
+          font: cfg.font,
+          basePt,
+          rightTab: RIGHT_TAB
+        });
+
+        bodyXml += buildSectionXml(eduTitle, eduEntries, {
+          primary: cfg.primary,
+          font: cfg.font,
+          basePt,
+          rightTab: RIGHT_TAB
+        });
+
+        // Habilidades e Idiomas en tabla de 2 columnas sin bordes
+        let skillColXml = wParagraph(
+          wRun(skillsTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: cfg.primary }),
+          { before: 40, after: 60, borderBottom: "D1D5DB", borderSize: 6 }
+        );
+        for (const line of skillsLines) {
+          skillColXml += wParagraph(
+            wRun(line, { font: cfg.font, sizePt: basePt * 0.88, color: "1F2937" }),
+            { before: 0, after: 50 }
+          );
+        }
+
+        let langColXml = wParagraph(
+          wRun(langTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: cfg.primary }),
+          { before: 40, after: 60, borderBottom: "D1D5DB", borderSize: 6 }
+        );
+        for (const line of langLines) {
+          langColXml += wParagraph(
+            wRun(line, { font: cfg.font, sizePt: basePt * 0.88, color: "1F2937" }),
+            { before: 0, after: 50 }
+          );
+        }
+
+        bodyXml += `
+          <w:tbl>
+            <w:tblPr>
+              <w:tblW w:w="${RIGHT_TAB}" w:type="dxa"/>
+              <w:tblBorders>
+                <w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+              </w:tblBorders>
+            </w:tblPr>
+            <w:tblGrid>
+              <w:gridCol w:w="4819"/>
+              <w:gridCol w:w="4819"/>
+            </w:tblGrid>
+            <w:tr>
+              <w:tc>
+                <w:tcPr>
+                  <w:tcW w:w="4819" w:type="dxa"/>
+                  <w:tcMar><w:right w:w="160" w:type="dxa"/></w:tcMar>
+                </w:tcPr>
+                ${skillColXml}
+              </w:tc>
+              <w:tc>
+                <w:tcPr>
+                  <w:tcW w:w="4819" w:type="dxa"/>
+                  <w:tcMar><w:left w:w="160" w:type="dxa"/></w:tcMar>
+                </w:tcPr>
+                ${langColXml}
+              </w:tc>
+            </w:tr>
+          </w:tbl>
+        `;
       }
 
-      const htmlContent = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head>
-          <meta charset="utf-8">
-          <title>Curriculum</title>
-          <style>
-            body { margin: 0; padding: 0; }
-            .header { border-bottom: 2pt solid #1e3a8a; padding-bottom: 10pt; margin-bottom: 15pt; }
-            .name { font-size: 1.8em; color: #1e3a8a; margin: 0; font-weight: bold; }
-            .role { font-size: 1em; color: #3b82f6; margin: 5pt 0; }
-            .contact-row { font-size: 0.85em; color: #666; }
-            .section-title { font-size: 0.95em; color: #1e3a8a; text-transform: uppercase; border-bottom: 1pt solid #ccc; margin-top: 15pt; margin-bottom: 10pt; font-weight: bold; }
-            .entry-header { font-weight: bold; font-size: 0.95em; margin-bottom: 2pt; }
-            .entry-sub { font-size: 0.85em; color: #666; margin-bottom: 5pt; }
-            .entry-desc { font-size: 0.88em; margin-bottom: 10pt; }
-            .skills-container { display: table; width: 100%; margin-top: 20px; }
-            .skills-container .section { display: table-cell; width: 50%; padding-right: 10px; }
-          </style>
-        </head>
-        <body>
-          ${wordContent}
-        </body>
-        </html>
-      `;
+      // Márgenes de página A4 (11906 x 16838 dxa)
+      const margin = isCreative ? 550 : 1134;
 
-      const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
+      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <w:body>
+    ${bodyXml}
+    <w:sectPr>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="${margin}" w:right="${margin}" w:bottom="${margin}" w:left="${margin}" w:header="708" w:footer="708" w:gutter="0"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  ${imgData ? `<Default Extension="${imgData.ext}" ContentType="${imgData.mime}"/>` : ""}
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+      const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+  ${imgData ? `<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/profile.${imgData.ext}"/>` : ""}
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults>
+    <w:rPrDefault>
+      <w:rPr>
+        <w:rFonts w:ascii="${cfg.font}" w:hAnsi="${cfg.font}" w:cs="${cfg.font}"/>
+        <w:sz w:val="22"/>
+        <w:szCs w:val="22"/>
+      </w:rPr>
+    </w:rPrDefault>
+  </w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+  </w:style>
+</w:styles>`;
+
+      const zipEntries = [
+        { name: "[Content_Types].xml", data: contentTypesXml },
+        { name: "_rels/.rels", data: rootRelsXml },
+        { name: "word/_rels/document.xml.rels", data: docRelsXml },
+        { name: "word/styles.xml", data: stylesXml },
+        { name: "word/document.xml", data: documentXml }
+      ];
+
+      if (imgData) {
+        zipEntries.push({
+          name: `word/media/profile.${imgData.ext}`,
+          data: imgData.bytes
+        });
+      }
+
+      const docxBlob = createZipBlob(zipEntries);
+      const url = URL.createObjectURL(docxBlob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Mi_Curriculum.doc";
+      a.download = "Mi_Curriculum.docx";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

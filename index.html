@@ -79,9 +79,178 @@
     .btn-word { background: #10b981; color: #fff; font-weight: 600; }
     .btn-word:hover { background: #059669; }
 
+    /* Botón circular de Ayuda */
+    .btn-help {
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 800;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .btn-help:hover {
+      background: #fbbf24;
+    }
+
     /* Botones de tamaño de letra */
     .btn-size { background: #4b5563; color: #fff; font-weight: 600; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
     .btn-size:hover { background: #6b7280; }
+
+    /* =========================================
+       PANEL DESPLEGABLE / MODAL DE AYUDA
+       ========================================= */
+    .help-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.65);
+      z-index: 999;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 36px 16px;
+      overflow-y: auto;
+    }
+
+    .help-overlay.open {
+      display: flex;
+    }
+
+    .help-modal {
+      background: #ffffff;
+      color: #1f2937;
+      width: 100%;
+      max-width: 780px;
+      border-radius: 12px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      animation: slideDown 0.2s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .help-header {
+      background: #111827;
+      color: #f9fafb;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .help-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .help-close {
+      background: #374151;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .help-close:hover { background: #4b5563; }
+
+    .help-tabs {
+      display: flex;
+      background: #f3f4f6;
+      border-bottom: 1px solid #d1d5db;
+      padding: 0 16px;
+      gap: 6px;
+    }
+
+    .help-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .help-tab:hover { color: #111827; }
+    .help-tab.active {
+      color: #1e3a8a;
+      border-bottom-color: #2563eb;
+    }
+
+    .help-body {
+      padding: 20px 24px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      max-height: 72vh;
+      overflow-y: auto;
+    }
+
+    .help-panel { display: none; }
+    .help-panel.active { display: block; }
+
+    .help-panel h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.05rem;
+      color: #1e3a8a;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .help-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .help-card strong {
+      display: block;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .help-list {
+      margin: 0 0 14px 0;
+      padding-left: 20px;
+    }
+
+    .help-list li {
+      margin-bottom: 8px;
+    }
+
+    .help-tip {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+    }
+
+    .help-footer {
+      padding: 12px 22px;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: flex-end;
+    }
 
     /* Hoja A4 en pantalla */
     .sheet-wrapper {
@@ -301,7 +470,7 @@
 
     @media print {
       body { background: #fff; margin: 0; padding: 0; }
-      .toolbar, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo, .btn-size { display: none !important; }
+      .toolbar, .help-overlay, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo, .btn-size { display: none !important; }
       .sheet-wrapper { padding: 0; margin: 0; display: block; }
       .cv-sheet { width: 100% !important; max-width: 100% !important; min-height: 100% !important; box-shadow: none !important; margin: 0 !important; }
       .cv-sheet.theme-creativo { padding: 0 !important; }
@@ -331,9 +500,103 @@
     </div>
 
     <div class="toolbar-group">
+      <button class="btn-help" type="button" onclick="toggleHelp(true)" title="Ayuda y consejos" aria-label="Ayuda y consejos">?</button>
       <button class="btn-secondary" type="button" onclick="resetDemo()">Restaurar ejemplo</button>
       <button class="btn-word" type="button" onclick="exportarWord()">Exportar a Word (.docx)</button>
       <button class="btn-primary" type="button" onclick="window.print()">Exportar a PDF</button>
+    </div>
+  </div>
+
+  <!-- VENTANA DESPLEGABLE DE AYUDA Y CONSEJOS -->
+  <div id="helpOverlay" class="help-overlay" onclick="closeHelpOnBackdrop(event)">
+    <div class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+      <div class="help-header">
+        <h2 id="helpModalTitle">Guía rápida: cómo usar el editor y hacer un buen CV</h2>
+        <button type="button" class="help-close" onclick="toggleHelp(false)">✕ Cerrar</button>
+      </div>
+
+      <div class="help-tabs">
+        <button type="button" class="help-tab active" data-tab="tabBotones" onclick="switchHelpTab('tabBotones', this)">1. Botones y controles</button>
+        <button type="button" class="help-tab" data-tab="tabApartados" onclick="switchHelpTab('tabApartados', this)">2. Apartados del CV</button>
+        <button type="button" class="help-tab" data-tab="tabConsejos" onclick="switchHelpTab('tabConsejos', this)">3. Consejos básicos</button>
+      </div>
+
+      <div class="help-body">
+        <!-- PESTAÑA 1: BOTONES -->
+        <div id="tabBotones" class="help-panel active">
+          <h3>¿Para qué sirve cada botón?</h3>
+          <div class="help-grid">
+            <div class="help-card">
+              <strong>Escribir sobre la hoja</strong>
+              Haz clic directamente encima de cualquier texto (nombre, puesto, fechas o descripciones) y escribe tus propios datos. No hace falta activar ningún modo especial.
+            </div>
+            <div class="help-card">
+              <strong>Estilo visual</strong>
+              Cambia los colores y el diseño de toda la hoja entre 4 plantillas: <em>Clásico Azul</em>, <em>Editorial</em>, <em>Moderno Verde</em> y <em>Creativo</em> (con barra lateral).
+            </div>
+            <div class="help-card">
+              <strong>Tamaño texto (A- / A+)</strong>
+              Reduce o aumenta el tamaño de toda la letra del currículum para que quepa cómodamente en <strong>1 sola página A4</strong> sin quedar demasiado apretado.
+            </div>
+            <div class="help-card">
+              <strong>+ Añadir foto / ✕ Quitar</strong>
+              Permite insertar una fotografía desde tu ordenador o móvil (solo se admite PNG o JPG/JPEG para Word) o eliminarla si prefieres un CV sin foto.
+            </div>
+            <div class="help-card">
+              <strong>+ Añadir experiencia / formación</strong>
+              Crea un bloque nuevo con puesto, fechas, empresa y descripción. Puedes borrar cualquier bloque que sobre pulsando la <strong>✕</strong> de su esquina derecha.
+            </div>
+            <div class="help-card">
+              <strong>Restaurar ejemplo</strong>
+              Borra tus cambios y vuelve a dejar la plantilla con los textos de ejemplo originales por si quieres empezar de cero.
+            </div>
+            <div class="help-card">
+              <strong>Exportar a Word (.docx)</strong>
+              Descarga un archivo editable (<code>Mi_Curriculum.docx</code>) válido para abrir tanto en <strong>Microsoft Word</strong> como en <strong>Google Docs</strong> o LibreOffice.
+            </div>
+            <div class="help-card">
+              <strong>Exportar a PDF</strong>
+              Abre la ventana de impresión. Elige <strong>«Guardar como PDF»</strong> como destino para obtener un documento listo para enviar por correo o subir a portales de empleo.
+            </div>
+          </div>
+          <div class="help-tip">
+            <strong>Privacidad 100 % local:</strong> Tus datos y tu foto no se envían a ningún servidor de internet. Si cierras o recargas la página sin descargar tu PDF o Word, los cambios se perderán.
+          </div>
+        </div>
+
+        <!-- PESTAÑA 2: APARTADOS -->
+        <div id="tabApartados" class="help-panel">
+          <h3>¿Qué poner en cada apartado?</h3>
+          <ul class="help-list">
+            <li><strong>Cabecera (Nombre, Puesto y Contacto):</strong> Escribe tu nombre y apellidos, el puesto al que aspiras (ej. <em>Dependiente/a, Operario/a de almacén, Administrativo/a</em>), tu teléfono, correo electrónico, ciudad y disponibilidad (ej. <em>Incorporación inmediata, Carnet B</em>).</li>
+            <li><strong>Perfil profesional:</strong> Un párrafo corto de 3 o 4 líneas resumiendo quién eres, tu experiencia o actitud (puntualidad, ganas de aprender, trato con el público) y qué tipo de trabajo buscas.</li>
+            <li><strong>Experiencia laboral:</strong> Empieza por el trabajo más reciente arriba y ve hacia atrás. Indica el puesto, fechas, empresa y 2 o 3 tareas concretas que realizabas.</li>
+            <li><strong>Formación:</strong> Pon tus estudios principales (ESO, Bachillerato, FP, Grado) y cursos cortos o carnets profesionales (ej. <em>Manipulador de alimentos, Carretillero, Prevención de riesgos</em>).</li>
+            <li><strong>Habilidades:</strong> Destaca puntos fuertes útiles para el puesto: trabajo en equipo, atención al cliente, manejo de caja, herramientas informáticas, organización, etc.</li>
+            <li><strong>Idiomas:</strong> Indica los idiomas que conoces y tu nivel aproximado (<em>Nativo, Básico, Intermedio o Avanzado</em>).</li>
+          </ul>
+          <div class="help-tip">
+            <strong>Truco:</strong> También puedes hacer clic sobre los títulos de las secciones (por ejemplo, cambiar <em>«Formación»</em> por <em>«Estudios y Cursos»</em>) para adaptarlos a tu perfil.
+          </div>
+        </div>
+
+        <!-- PESTAÑA 3: CONSEJOS -->
+        <div id="tabConsejos" class="help-panel">
+          <h3>Consejos básicos para hacer un buen currículum</h3>
+          <ul class="help-list">
+            <li><strong>Intenta que ocupe 1 sola página:</strong> Los reclutadores dedican pocos segundos a cada CV. Usa los botones <strong>A-</strong> y <strong>A+</strong> para ajustar el texto a una página limpia.</li>
+            <li><strong>Orden cronológico inverso:</strong> Coloca siempre tu último trabajo o tu título más reciente en primer lugar.</li>
+            <li><strong>Sé concreto con lo que sabes hacer:</strong> En lugar de poner solo «Trabajé en una tienda», especifica «Atención al cliente, cobro en caja, reposición de mercancía y control de inventario».</li>
+            <li><strong>Si no tienes experiencia laboral:</strong> No pasa nada. Destaca tus ganas de trabajar, tu formación, prácticas, voluntariado o responsabilidades personales en el apartado de <em>Perfil profesional</em> y <em>Habilidades</em>.</li>
+            <li><strong>Revisa tus datos de contacto y la ortografía:</strong> Comprueba dos veces que tu número de teléfono y tu correo electrónico no tengan erratas antes de descargar el archivo.</li>
+            <li><strong>Envía siempre en PDF:</strong> Cuando envíes el currículum a una empresa, manda preferiblemente el <strong>PDF</strong> para que no se descoloque en ningún ordenador o móvil. Guarda el <strong>Word (.docx)</strong> para ti por si quieres modificarlo más adelante.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="help-footer">
+        <button type="button" class="btn-primary" onclick="toggleHelp(false)">Entendido, volver al currículum</button>
+      </div>
     </div>
   </div>
 
@@ -352,7 +615,7 @@
                   <img id="profilePhoto" alt="Foto de perfil" style="display: none;" />
                 </div>
                 <div class="photo-controls">
-                  <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(event)" />
+                  <input type="file" id="photoInput" accept="image/png, image/jpeg" style="display:none" onchange="loadPhoto(event)" />
                   <button type="button" onclick="removePhoto()">✕ Quitar</button>
                 </div>
               </div>
@@ -447,6 +710,35 @@
   </div>
 
   <script>
+    // --- VENTANA DESPLEGABLE DE AYUDA ---
+    function toggleHelp(show) {
+      const overlay = document.getElementById("helpOverlay");
+      if (show) {
+        overlay.classList.add("open");
+      } else {
+        overlay.classList.remove("open");
+      }
+    }
+
+    function closeHelpOnBackdrop(event) {
+      if (event.target.id === "helpOverlay") {
+        toggleHelp(false);
+      }
+    }
+
+    function switchHelpTab(panelId, btn) {
+      document.querySelectorAll(".help-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".help-tab").forEach(t => t.classList.remove("active"));
+      document.getElementById(panelId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        toggleHelp(false);
+      }
+    });
+
     // --- CONFIGURACIÓN DE TEMAS ---
     const THEME_CONFIG = {
       "theme-clasico": {
@@ -543,15 +835,14 @@
         const crc = crc32(dataBytes);
         const size = dataBytes.length;
 
-        // Local File Header (30 bytes + name)
         const localHeader = new Uint8Array(30 + nameBytes.length);
         const lv = new DataView(localHeader.buffer);
-        lv.setUint32(0, 0x04034b50, true); // signature
-        lv.setUint16(4, 20, true);         // version needed
-        lv.setUint16(6, 0x0800, true);     // UTF-8 flag
-        lv.setUint16(8, 0, true);          // compression: STORE (0)
-        lv.setUint16(10, 0, true);         // mod time
-        lv.setUint16(12, 0x0021, true);    // mod date
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x0021, true);
         lv.setUint32(14, crc, true);
         lv.setUint32(18, size, true);
         lv.setUint32(22, size, true);
@@ -561,7 +852,6 @@
 
         localParts.push(localHeader, dataBytes);
 
-        // Central Directory Header (46 bytes + name)
         const centralHeader = new Uint8Array(46 + nameBytes.length);
         const cv = new DataView(centralHeader.buffer);
         cv.setUint32(0, 0x02014b50, true);
@@ -591,7 +881,6 @@
       let centralSize = 0;
       for (const c of centralParts) centralSize += c.length;
 
-      // End of Central Directory Record (22 bytes)
       const eocd = new Uint8Array(22);
       const ev = new DataView(eocd.buffer);
       ev.setUint32(0, 0x06054b50, true);
@@ -634,7 +923,6 @@
         .filter(Boolean);
     }
 
-    // Helper para crear un párrafo WordprocessingML (<w:p>)
     function wParagraph(runsXml, opts = {}) {
       const align = opts.align ? `<w:jc w:val="${opts.align}"/>` : "";
       const spaceBefore = opts.before !== undefined ? opts.before : 0;
@@ -704,7 +992,6 @@
     }
 
     function wImageParagraph(rId, widthPx, heightPx, align = "center") {
-      // 1 px ≈ 9525 EMUs
       const cx = Math.round(widthPx * 9525);
       const cy = Math.round(heightPx * 9525);
       return `
@@ -792,9 +1079,8 @@
     function exportarWord() {
       const themeKey = getActiveThemeKey();
       const cfg = THEME_CONFIG[themeKey];
-      const basePt = Math.round(currentFontSize * 0.75 * 10) / 10; // px -> pt aproximado
+      const basePt = Math.round(currentFontSize * 0.75 * 10) / 10;
 
-      // Extraer datos actuales del CV
       const name = cleanText(cvSheet.querySelector(".name"));
       const role = cleanText(cvSheet.querySelector(".role"));
       const contacts = Array.from(cvSheet.querySelectorAll(".contact-row span"))
@@ -821,7 +1107,6 @@
       const langTitle = cleanText(langSec.querySelector(".section-title"));
       const langLines = cleanMultilineText(langSec.querySelector(".entry-desc"));
 
-      // Comprobar si hay imagen cargada
       const photoBlock = document.getElementById("photoBlock");
       const imgEl = document.getElementById("profilePhoto");
       let imgData = null;
@@ -833,8 +1118,6 @@
       let bodyXml = "";
 
       if (isCreative) {
-        // Diseño de dos columnas mediante tabla Word real
-        // Ancho útil A4 con márgenes estrechos: 10800 dxa (3450 izquierda + 7350 derecha)
         let leftXml = "";
         if (imgData) {
           leftXml += wImageParagraph("rId4", 95, 95, "center");
@@ -856,7 +1139,6 @@
           );
         }
 
-        // Habilidades e Idiomas en columna izquierda
         leftXml += wParagraph(
           wRun(skillsTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.9, bold: true, color: "FFFFFF" }),
           { before: 180, after: 60, borderBottom: "D4A3B3", borderSize: 6 }
@@ -879,7 +1161,6 @@
           );
         }
 
-        // Columna derecha (contenido principal)
         let rightXml = "";
         rightXml += wParagraph(
           wRun(profileTitle, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: "1F2937" }),
@@ -964,8 +1245,6 @@
           </w:tbl>
         `;
       } else {
-        // Plantillas de 1 columna (Clásico, Editorial, Moderno)
-        // Ancho útil A4 con márgenes estándar: 9638 dxa
         const RIGHT_TAB = 9638;
 
         if (imgData && themeKey === "theme-editorial") {
@@ -1016,7 +1295,6 @@
           bodyXml += wImageParagraph("rId4", 80, 80, "left");
         }
 
-        // Perfil profesional
         bodyXml += wParagraph(
           wRun(profileTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: cfg.primary }),
           { before: 80, after: 60, borderBottom: "D1D5DB", borderSize: 6 }
@@ -1028,7 +1306,6 @@
           );
         }
 
-        // Experiencia y Formación
         bodyXml += buildSectionXml(expTitle, expEntries, {
           primary: cfg.primary,
           font: cfg.font,
@@ -1043,7 +1320,6 @@
           rightTab: RIGHT_TAB
         });
 
-        // Habilidades e Idiomas en tabla de 2 columnas sin bordes
         let skillColXml = wParagraph(
           wRun(skillsTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: cfg.primary }),
           { before: 40, after: 60, borderBottom: "D1D5DB", borderSize: 6 }
@@ -1103,7 +1379,6 @@
         `;
       }
 
-      // Márgenes de página A4 (11906 x 16838 dxa)
       const margin = isCreative ? 550 : 1134;
 
       const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>

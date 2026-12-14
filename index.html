@@ -328,8 +328,8 @@
     .oculto { display: none !important; }
 
     .photo-frame {
-      width: 112px;
-      height: 112px;
+      width: 7em;
+      height: 7em;
       border-radius: 50%;
       border: 3px solid var(--primary);
       overflow: hidden;
@@ -338,6 +338,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: width 0.2s ease, height 0.2s ease;
     }
 
     .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: none; }
@@ -455,7 +456,7 @@
     .cv-sheet.theme-creativo .role { color: #f3f4f6; }
     .cv-sheet.theme-creativo .contact-row { flex-direction: column; align-items: center; gap: 5px; color: #e5e7eb; margin-top: 15px; }
     .cv-sheet.theme-creativo .contact-row span { display: block; }
-    .cv-sheet.theme-creativo .photo-frame { width: 140px; height: 140px; border: 4px solid #ffffff; }
+    .cv-sheet.theme-creativo .photo-frame { width: 8.75em; height: 8.75em; border: 4px solid #ffffff; }
     .cv-sheet.theme-creativo .photo-controls button, .cv-sheet.theme-creativo .btn-add-photo { color: #ffffff; border-color: #ffffff; }
     .cv-sheet.theme-creativo .skills-container { display: flex; flex-direction: column; gap: 20px; color: #ffffff; }
     .cv-sheet.theme-creativo .skills-container .section-title { color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.4); margin-bottom: 12px; }
@@ -535,8 +536,8 @@
               Cambia los colores y el diseño de toda la hoja entre 4 plantillas: <em>Clásico Azul</em>, <em>Editorial</em>, <em>Moderno Verde</em> y <em>Creativo</em> (con barra lateral).
             </div>
             <div class="help-card">
-              <strong>Tamaño texto (A- / A+)</strong>
-              Reduce o aumenta el tamaño de toda la letra del currículum para que quepa cómodamente en <strong>1 sola página A4</strong> sin quedar demasiado apretado.
+              <strong>Tamaño texto y foto (A- / A+)</strong>
+              Reduce o aumenta el tamaño de la letra y, en proporción, el de la fotografía para ajustar el currículum cómodamente a <strong>1 sola página A4</strong>.
             </div>
             <div class="help-card">
               <strong>+ Añadir foto / ✕ Quitar</strong>
@@ -1120,7 +1121,8 @@
       if (isCreative) {
         let leftXml = "";
         if (imgData) {
-          leftXml += wImageParagraph("rId4", 125, 125, "center");
+          const imgScale = currentFontSize / 16;
+          leftXml += wImageParagraph("rId4", Math.round(125 * imgScale), Math.round(125 * imgScale), "center");
         }
         leftXml += wParagraph(
           wRun(name, { font: cfg.font, sizePt: basePt * 1.55, bold: true, color: "FFFFFF" }),
@@ -1248,7 +1250,8 @@
         const RIGHT_TAB = 9638;
 
         if (imgData && themeKey === "theme-editorial") {
-          bodyXml += wImageParagraph("rId4", 105, 105, "center");
+          const imgScale = currentFontSize / 16;
+          bodyXml += wImageParagraph("rId4", Math.round(105 * imgScale), Math.round(105 * imgScale), "center");
         }
 
         const headerOpts = {
@@ -1292,7 +1295,8 @@
         }
 
         if (imgData && themeKey !== "theme-editorial") {
-          bodyXml += wImageParagraph("rId4", 105, 105, "left");
+          const imgScale = currentFontSize / 16;
+          bodyXml += wImageParagraph("rId4", Math.round(105 * imgScale), Math.round(105 * imgScale), "left");
         }
 
         bodyXml += wParagraph(

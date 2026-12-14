@@ -328,8 +328,8 @@
     .oculto { display: none !important; }
 
     .photo-frame {
-      width: 85px;
-      height: 85px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       border: 3px solid var(--primary);
       overflow: hidden;
@@ -455,7 +455,7 @@
     .cv-sheet.theme-creativo .role { color: #f3f4f6; }
     .cv-sheet.theme-creativo .contact-row { flex-direction: column; align-items: center; gap: 5px; color: #e5e7eb; margin-top: 15px; }
     .cv-sheet.theme-creativo .contact-row span { display: block; }
-    .cv-sheet.theme-creativo .photo-frame { width: 120px; height: 120px; border: 4px solid #ffffff; }
+    .cv-sheet.theme-creativo .photo-frame { width: 140px; height: 140px; border: 4px solid #ffffff; }
     .cv-sheet.theme-creativo .photo-controls button, .cv-sheet.theme-creativo .btn-add-photo { color: #ffffff; border-color: #ffffff; }
     .cv-sheet.theme-creativo .skills-container { display: flex; flex-direction: column; gap: 20px; color: #ffffff; }
     .cv-sheet.theme-creativo .skills-container .section-title { color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.4); margin-bottom: 12px; }
@@ -1120,7 +1120,7 @@
       if (isCreative) {
         let leftXml = "";
         if (imgData) {
-          leftXml += wImageParagraph("rId4", 95, 95, "center");
+          leftXml += wImageParagraph("rId4", 125, 125, "center");
         }
         leftXml += wParagraph(
           wRun(name, { font: cfg.font, sizePt: basePt * 1.55, bold: true, color: "FFFFFF" }),
@@ -1248,7 +1248,7 @@
         const RIGHT_TAB = 9638;
 
         if (imgData && themeKey === "theme-editorial") {
-          bodyXml += wImageParagraph("rId4", 85, 85, "center");
+          bodyXml += wImageParagraph("rId4", 105, 105, "center");
         }
 
         const headerOpts = {
@@ -1292,7 +1292,7 @@
         }
 
         if (imgData && themeKey !== "theme-editorial") {
-          bodyXml += wImageParagraph("rId4", 80, 80, "left");
+          bodyXml += wImageParagraph("rId4", 105, 105, "left");
         }
 
         bodyXml += wParagraph(

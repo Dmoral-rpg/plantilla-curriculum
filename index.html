@@ -705,12 +705,15 @@
         imgData = dataUrlToUint8Array(imgEl.src);
       }
 
+      // Tamaño proporcional de la foto según el tamaño de letra actual
+      const photoSizePx = Math.max(70, Math.min(130, Math.round(currentFontSize * 5.5)));
+
       const isCreative = themeKey === "theme-creativo";
       let bodyXml = "";
 
       if (isCreative) {
         let leftXml = "";
-        if (imgData) leftXml += wImageParagraph("rId4", 95, 95, "center", true);
+        if (imgData) leftXml += wImageParagraph("rId4", Math.round(photoSizePx * 1.1), Math.round(photoSizePx * 1.1), "center", true);
         leftXml += wParagraph(wRun(name, { font: cfg.font, sizePt: basePt * 1.55, bold: true, color: "FFFFFF" }), { align: "center", before: 40, after: 40 });
         if (role) leftXml += wParagraph(wRun(role, { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: "F3F4F6" }), { align: "center", before: 0, after: 120 });
         for (const c of contacts) leftXml += wParagraph(wRun(c, { font: cfg.font, sizePt: basePt * 0.82, color: "F3F4F6" }), { align: "center", before: 0, after: 35 });
@@ -745,56 +748,46 @@
             </w:tr>
           </w:tbl>
         `;
-      } else if (themeKey === "theme-editorial") {
-        const RIGHT_TAB = 9638;
-        if (imgData) bodyXml += wImageParagraph("rId4", 90, 90, "center", true);
-        bodyXml += wParagraph(wRun(name, { font: cfg.font, sizePt: basePt * 1.75, bold: true, color: cfg.primary }), { align: "center", before: 0, after: 30 });
-        if (role) bodyXml += wParagraph(wRun(role, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: cfg.accent }), { align: "center", before: 0, after: 50 });
-        if (contacts.length > 0) bodyXml += wParagraph(wRun(contacts.join("   •   "), { font: cfg.font, sizePt: basePt * 0.85, color: "4B5563" }), { align: "center", before: 0, after: 140, borderBottom: cfg.primary, borderSize: 12 });
-        bodyXml += buildSingleColumnBody(profileTitle, profileLines, expTitle, expEntries, eduTitle, eduEntries, skillsTitle, skillsLines, langTitle, langLines, { primary: cfg.primary, font: cfg.font, basePt, rightTab: RIGHT_TAB });
       } else {
-        // CLÁSICO y MODERNO
+        // TODAS LAS PLANTILLAS DE 1 COLUMNA: SIN TABLA EN LA CABECERA
+        // La foto va centrada arriba y se redimensiona proporcionalmente al tamaño del texto.
         const RIGHT_TAB = 9638;
         const isModerno = themeKey === "theme-moderno";
 
-        let leftHeaderXml = "";
-        leftHeaderXml += wParagraph(wRun(name, { font: cfg.font, sizePt: basePt * 1.75, bold: true, color: cfg.primary }), { align: "left", before: 0, after: 20, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 });
-        if (role) leftHeaderXml += wParagraph(wRun(role, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: cfg.accent }), { align: "left", before: 0, after: 40, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 });
-        if (contacts.length > 0) leftHeaderXml += wParagraph(wRun(contacts.join("   •   "), { font: cfg.font, sizePt: basePt * 0.85, color: "4B5563" }), { align: "left", before: 0, after: 0, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 });
-
+        // 1. Foto centrada (si existe) al principio para no romper nada al editar
         if (imgData) {
-          // Tabla de 2 columnas SIN borde inferior (lo ponemos en un párrafo aparte debajo para que sea continuo)
-          bodyXml += `
-            <w:tbl>
-              <w:tblPr>
-                <w:tblW w:w="${RIGHT_TAB}" w:type="dxa"/>
-                <w:tblBorders>
-                  <w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                  <w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                  <w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                </w:tblBorders>
-              </w:tblPr>
-              <w:tblGrid><w:gridCol w:w="7700"/><w:gridCol w:w="${RIGHT_TAB - 7700}"/></w:tblGrid>
-              <w:tr>
-                <w:tc><w:tcPr><w:tcW w:w="7700" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${leftHeaderXml}</w:tc>
-                <w:tc><w:tcPr><w:tcW w:w="${RIGHT_TAB - 7700}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${wImageParagraph("rId4", 85, 85, "right", true)}</w:tc>
-              </w:tr>
-            </w:tbl>
-          `;
-          // Línea azul continua debajo de la tabla (excepto Moderno que no tiene línea inferior)
-          if (!isModerno) {
-            bodyXml += wParagraph("", { before: 0, after: 120, borderBottom: cfg.primary, borderSize: 12 });
-          } else {
-            bodyXml += wParagraph("", { before: 0, after: 120 });
-          }
-        } else {
-          // Sin foto: párrafos normales con borde inferior continuo
-          bodyXml += wParagraph(wRun(name, { font: cfg.font, sizePt: basePt * 1.75, bold: true, color: cfg.primary }), { align: "left", before: 0, after: 20, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 });
-          if (role) bodyXml += wParagraph(wRun(role, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: cfg.accent }), { align: "left", before: 0, after: 40, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 });
-          if (contacts.length > 0) bodyXml += wParagraph(wRun(contacts.join("   •   "), { font: cfg.font, sizePt: basePt * 0.85, color: "4B5563" }), { align: "left", before: 0, after: 140, borderBottom: isModerno ? null : cfg.primary, borderLeft: isModerno ? cfg.primary : null, borderSize: isModerno ? 24 : 12 });
+          bodyXml += wImageParagraph("rId4", photoSizePx, photoSizePx, "center", true);
         }
 
-        bodyXml += buildSingleColumnBody(profileTitle, profileLines, expTitle, expEntries, eduTitle, eduEntries, skillsTitle, skillsLines, langTitle, langLines, { primary: cfg.primary, font: cfg.font, basePt, rightTab: RIGHT_TAB });
+        // 2. Nombre, rol y contacto en párrafos normales
+        bodyXml += wParagraph(
+          wRun(name, { font: cfg.font, sizePt: basePt * 1.75, bold: true, color: cfg.primary }),
+          { align: cfg.align, before: 0, after: 30, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 }
+        );
+
+        if (role) {
+          bodyXml += wParagraph(
+            wRun(role, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: cfg.accent }),
+            { align: cfg.align, before: 0, after: 50, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 }
+          );
+        }
+
+        if (contacts.length > 0) {
+          bodyXml += wParagraph(
+            wRun(contacts.join("   •   "), { font: cfg.font, sizePt: basePt * 0.85, color: "4B5563" }),
+            { align: cfg.align, before: 0, after: 140, borderBottom: isModerno ? null : cfg.primary, borderLeft: isModerno ? cfg.primary : null, borderSize: isModerno ? 24 : 12 }
+          );
+        }
+
+        // 3. Resto del currículum (perfil, experiencia, formación, habilidades e idiomas)
+        bodyXml += buildSingleColumnBody(
+          profileTitle, profileLines,
+          expTitle, expEntries,
+          eduTitle, eduEntries,
+          skillsTitle, skillsLines,
+          langTitle, langLines,
+          { primary: cfg.primary, font: cfg.font, basePt, rightTab: RIGHT_TAB }
+        );
       }
 
       const margin = isCreative ? 550 : 1134;

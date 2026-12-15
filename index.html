@@ -28,7 +28,6 @@
       line-height: 1.35; 
     }
 
-    /* Barra superior de controles */
     .toolbar {
       position: sticky;
       top: 0;
@@ -44,13 +43,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
 
-    .toolbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .toolbar label { font-size: 0.9rem; color: #d1d5db; }
 
     .toolbar select,
@@ -63,367 +56,121 @@
       font-family: inherit;
     }
 
-    .toolbar select {
-      background: #1f2937;
-      color: #fff;
-      border: 1px solid #374151;
-    }
-
+    .toolbar select { background: #1f2937; color: #fff; border: 1px solid #374151; }
     .btn-secondary { background: #374151; color: #fff; }
     .btn-secondary:hover { background: #4b5563; }
-
     .btn-primary { background: #2563eb; color: #fff; font-weight: 600; }
     .btn-primary:hover { background: #1d4ed8; }
-
-    /* Botón de Word */
     .btn-word { background: #10b981; color: #fff; font-weight: 600; }
     .btn-word:hover { background: #059669; }
 
-    /* Botón circular de Ayuda */
     .btn-help {
-      background: #f59e0b;
-      color: #111827;
-      font-weight: 800;
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      line-height: 1;
-      flex-shrink: 0;
+      background: #f59e0b; color: #111827; font-weight: 800;
+      width: 34px; height: 34px; padding: 0; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; line-height: 1; flex-shrink: 0;
     }
-    .btn-help:hover {
-      background: #fbbf24;
-    }
+    .btn-help:hover { background: #fbbf24; }
 
-    /* Botones de tamaño de letra */
     .btn-size { background: #4b5563; color: #fff; font-weight: 600; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
     .btn-size:hover { background: #6b7280; }
 
-    /* =========================================
-       PANEL DESPLEGABLE / MODAL DE AYUDA
-       ========================================= */
     .help-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.65);
-      z-index: 999;
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 36px 16px;
-      overflow-y: auto;
+      position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65);
+      z-index: 999; display: none; align-items: flex-start; justify-content: center;
+      padding: 36px 16px; overflow-y: auto;
     }
-
-    .help-overlay.open {
-      display: flex;
-    }
-
+    .help-overlay.open { display: flex; }
     .help-modal {
-      background: #ffffff;
-      color: #1f2937;
-      width: 100%;
-      max-width: 780px;
-      border-radius: 12px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
-      overflow: hidden;
-      animation: slideDown 0.2s ease-out;
+      background: #ffffff; color: #1f2937; width: 100%; max-width: 780px;
+      border-radius: 12px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+      overflow: hidden; animation: slideDown 0.2s ease-out;
     }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
 
     .help-header {
-      background: #111827;
-      color: #f9fafb;
-      padding: 16px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: #111827; color: #f9fafb; padding: 16px 22px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-
-    .help-header h2 {
-      margin: 0;
-      font-size: 1.15rem;
-    }
-
-    .help-close {
-      background: #374151;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
+    .help-header h2 { margin: 0; font-size: 1.15rem; }
+    .help-close { background: #374151; color: #fff; border: none; border-radius: 6px; padding: 6px 12px; font-size: 0.95rem; cursor: pointer; }
     .help-close:hover { background: #4b5563; }
 
-    .help-tabs {
-      display: flex;
-      background: #f3f4f6;
-      border-bottom: 1px solid #d1d5db;
-      padding: 0 16px;
-      gap: 6px;
-    }
-
+    .help-tabs { display: flex; background: #f3f4f6; border-bottom: 1px solid #d1d5db; padding: 0 16px; gap: 6px; }
     .help-tab {
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #4b5563;
-      cursor: pointer;
-      font-family: inherit;
+      background: transparent; border: none; border-bottom: 3px solid transparent;
+      padding: 12px 14px; font-size: 0.92rem; font-weight: 600; color: #4b5563;
+      cursor: pointer; font-family: inherit;
     }
-
     .help-tab:hover { color: #111827; }
-    .help-tab.active {
-      color: #1e3a8a;
-      border-bottom-color: #2563eb;
-    }
+    .help-tab.active { color: #1e3a8a; border-bottom-color: #2563eb; }
 
-    .help-body {
-      padding: 20px 24px;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      max-height: 72vh;
-      overflow-y: auto;
-    }
-
+    .help-body { padding: 20px 24px; font-size: 0.95rem; line-height: 1.55; max-height: 72vh; overflow-y: auto; }
     .help-panel { display: none; }
     .help-panel.active { display: block; }
+    .help-panel h3 { margin: 0 0 10px 0; font-size: 1.05rem; color: #1e3a8a; }
 
-    .help-panel h3 {
-      margin: 0 0 10px 0;
-      font-size: 1.05rem;
-      color: #1e3a8a;
-    }
+    .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .help-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px; }
+    .help-card strong { display: block; color: #111827; margin-bottom: 4px; }
+    .help-list { margin: 0 0 14px 0; padding-left: 20px; }
+    .help-list li { margin-bottom: 8px; }
+    .help-tip { background: #eff6ff; border-left: 4px solid #2563eb; padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 0.9rem; color: #1e3a8a; }
+    .help-footer { padding: 12px 22px; background: #f9fafb; border-top: 1px solid #e5e7eb; display: flex; justify-content: flex-end; }
 
-    .help-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .help-card {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 12px 14px;
-    }
-
-    .help-card strong {
-      display: block;
-      color: #111827;
-      margin-bottom: 4px;
-    }
-
-    .help-list {
-      margin: 0 0 14px 0;
-      padding-left: 20px;
-    }
-
-    .help-list li {
-      margin-bottom: 8px;
-    }
-
-    .help-tip {
-      background: #eff6ff;
-      border-left: 4px solid #2563eb;
-      padding: 10px 14px;
-      border-radius: 0 6px 6px 0;
-      font-size: 0.9rem;
-      color: #1e3a8a;
-    }
-
-    .help-footer {
-      padding: 12px 22px;
-      background: #f9fafb;
-      border-top: 1px solid #e5e7eb;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    /* Hoja A4 en pantalla */
-    .sheet-wrapper {
-      padding: 24px 12px;
-      display: flex;
-      justify-content: center;
-    }
-
+    .sheet-wrapper { padding: 24px 12px; display: flex; justify-content: center; }
     .cv-sheet {
-      width: 210mm;
-      min-height: 297mm;
-      background: var(--bg-sheet);
-      padding: 14mm 16mm;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-      transition: all 0.25s ease;
-      font-size: 16px; 
+      width: 210mm; min-height: 297mm; background: var(--bg-sheet);
+      padding: 14mm 16mm; box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      transition: all 0.25s ease; font-size: 16px; 
     }
 
-    /* Campos editables */
-    [contenteditable="true"] {
-      outline: none;
-      border-radius: 3px;
-      transition: background 0.15s ease, box-shadow 0.15s ease;
-    }
+    [contenteditable="true"] { outline: none; border-radius: 3px; transition: background 0.15s ease, box-shadow 0.15s ease; }
     [contenteditable="true"]:hover { background: rgba(59, 130, 246, 0.06); }
-    [contenteditable="true"]:focus {
-      background: rgba(59, 130, 246, 0.1);
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
-    }
+    [contenteditable="true"]:focus { background: rgba(59, 130, 246, 0.1); box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35); }
 
-    /* =========================================
-       ESTRUCTURA DE CONTENEDOR GENERAL
-       ========================================= */
     .cv-container { width: 100%; }
-
-    .header {
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
+    .header { border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 14px; }
+    .header-content { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
     .header-info { flex: 1; order: 1; }
+    .name { font-size: 1.8em; font-weight: 700; color: var(--primary); margin: 0 0 2px 0; }
+    .role { font-size: 1em; font-weight: 600; color: var(--accent); margin: 0 0 8px 0; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85em; color: var(--text-muted); }
 
-    .name {
-      font-size: 1.8em;
-      font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 2px 0;
-    }
-
-    .role {
-      font-size: 1em;
-      font-weight: 600;
-      color: var(--accent);
-      margin: 0 0 8px 0;
-    }
-
-    .contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.85em;
-      color: var(--text-muted);
-    }
-
-    /* Foto de perfil */
     .photo-block { display: flex; align-items: center; gap: 12px; order: 2; }
     .oculto { display: none !important; }
-
     .photo-frame {
-      width: 7em;
-      height: 7em;
-      border-radius: 50%;
-      border: 3px solid var(--primary);
-      overflow: hidden;
-      background: #f3f4f6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: width 0.2s ease, height 0.2s ease;
+      width: 85px; height: 85px; border-radius: 50%; border: 3px solid var(--primary);
+      overflow: hidden; background: #f3f4f6; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-
     .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: none; }
-
     .photo-controls { display: flex; flex-direction: column; gap: 4px; }
-
     .photo-controls button, .btn-add-photo {
-      background: transparent;
-      border: 1px dashed var(--accent);
-      color: var(--primary);
-      padding: 4px 8px;
-      border-radius: 5px;
-      font-size: 0.75em;
-      cursor: pointer;
+      background: transparent; border: 1px dashed var(--accent); color: var(--primary);
+      padding: 4px 8px; border-radius: 5px; font-size: 0.75em; cursor: pointer;
     }
     .photo-controls button:hover, .btn-add-photo:hover { background: rgba(59,130,246,0.08); }
 
-    /* Secciones y textos */
     .section { margin-bottom: 14px; }
-
     .section-title {
-      font-size: 0.95em;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 3px;
-      margin: 0 0 8px 0;
+      font-size: 0.95em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 3px; margin: 0 0 8px 0;
     }
-
-    .entry {
-      position: relative;
-      margin-bottom: 10px;
-      padding-right: 24px;
-    }
-
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-weight: 600;
-      font-size: 0.95em;
-    }
-
-    .entry-sub {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.85em;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-
+    .entry { position: relative; margin-bottom: 10px; padding-right: 24px; }
+    .entry-header { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 0.95em; }
+    .entry-sub { display: flex; justify-content: space-between; gap: 12px; font-size: 0.85em; color: var(--text-muted); margin-bottom: 2px; }
     .entry-desc { font-size: 0.88em; margin: 0; }
-
     .remove-btn {
-      position: absolute;
-      top: 0;
-      right: 0;
-      background: transparent;
-      color: #9ca3af;
-      border: none;
-      font-size: 0.9em;
-      cursor: pointer;
-      padding: 2px 4px;
-      border-radius: 4px;
+      position: absolute; top: 0; right: 0; background: transparent; color: #9ca3af;
+      border: none; font-size: 0.9em; cursor: pointer; padding: 2px 4px; border-radius: 4px;
     }
     .remove-btn:hover { color: #dc2626; background: #fee2e2; }
-
     .add-item-btn {
-      background: transparent;
-      border: 1px dashed var(--accent);
-      color: var(--primary);
-      padding: 4px 8px;
-      border-radius: 5px;
-      font-size: 0.8em;
-      cursor: pointer;
-      margin-top: 2px;
+      background: transparent; border: 1px dashed var(--accent); color: var(--primary);
+      padding: 4px 8px; border-radius: 5px; font-size: 0.8em; cursor: pointer; margin-top: 2px;
     }
     .add-item-btn:hover { background: rgba(59, 130, 246, 0.08); }
 
-    /* =========================================
-       PLANTILLAS NORMALES
-       ========================================= */
     .cv-sheet:not(.theme-creativo) .cv-container { display: block; }
     .cv-sheet:not(.theme-creativo) .sidebar { display: block; width: 100%; background: transparent; padding: 0; }
     .cv-sheet:not(.theme-creativo) .sidebar .section { display: none; }
@@ -439,9 +186,6 @@
     .cv-sheet.theme-moderno .header { border-left: 6px solid var(--primary); border-bottom: none; padding-left: 14px; }
     .cv-sheet.theme-moderno .photo-frame { border-radius: 12px; }
 
-    /* =========================================
-       PLANTILLA CREATIVO
-       ========================================= */
     .cv-sheet.theme-creativo {
       --primary: #8c5a6b; --accent: #d4a3b3; --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       padding: 0; display: flex; flex-direction: row; overflow: hidden;
@@ -456,7 +200,7 @@
     .cv-sheet.theme-creativo .role { color: #f3f4f6; }
     .cv-sheet.theme-creativo .contact-row { flex-direction: column; align-items: center; gap: 5px; color: #e5e7eb; margin-top: 15px; }
     .cv-sheet.theme-creativo .contact-row span { display: block; }
-    .cv-sheet.theme-creativo .photo-frame { width: 8.75em; height: 8.75em; border: 4px solid #ffffff; }
+    .cv-sheet.theme-creativo .photo-frame { width: 120px; height: 120px; border: 4px solid #ffffff; }
     .cv-sheet.theme-creativo .photo-controls button, .cv-sheet.theme-creativo .btn-add-photo { color: #ffffff; border-color: #ffffff; }
     .cv-sheet.theme-creativo .skills-container { display: flex; flex-direction: column; gap: 20px; color: #ffffff; }
     .cv-sheet.theme-creativo .skills-container .section-title { color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.4); margin-bottom: 12px; }
@@ -466,7 +210,6 @@
     .cv-sheet.theme-creativo .main-content .entry-header { color: #8c5a6b; }
     .cv-sheet.theme-creativo .main-content .entry-sub { color: #666; }
 
-    /* IMPRESIÓN / EXPORTAR A PDF */
     @page { size: A4; margin: 0; }
 
     @media print {
@@ -508,7 +251,6 @@
     </div>
   </div>
 
-  <!-- VENTANA DESPLEGABLE DE AYUDA Y CONSEJOS -->
   <div id="helpOverlay" class="help-overlay" onclick="closeHelpOnBackdrop(event)">
     <div class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
       <div class="help-header">
@@ -523,74 +265,42 @@
       </div>
 
       <div class="help-body">
-        <!-- PESTAÑA 1: BOTONES -->
         <div id="tabBotones" class="help-panel active">
           <h3>¿Para qué sirve cada botón?</h3>
           <div class="help-grid">
-            <div class="help-card">
-              <strong>Escribir sobre la hoja</strong>
-              Haz clic directamente encima de cualquier texto (nombre, puesto, fechas o descripciones) y escribe tus propios datos. No hace falta activar ningún modo especial.
-            </div>
-            <div class="help-card">
-              <strong>Estilo visual</strong>
-              Cambia los colores y el diseño de toda la hoja entre 4 plantillas: <em>Clásico Azul</em>, <em>Editorial</em>, <em>Moderno Verde</em> y <em>Creativo</em> (con barra lateral).
-            </div>
-            <div class="help-card">
-              <strong>Tamaño texto y foto (A- / A+)</strong>
-              Reduce o aumenta el tamaño de la letra y, en proporción, el de la fotografía para ajustar el currículum cómodamente a <strong>1 sola página A4</strong>.
-            </div>
-            <div class="help-card">
-              <strong>+ Añadir foto / ✕ Quitar</strong>
-              Permite insertar una fotografía desde tu ordenador o móvil (solo se admite PNG o JPG/JPEG para Word) o eliminarla si prefieres un CV sin foto.
-            </div>
-            <div class="help-card">
-              <strong>+ Añadir experiencia / formación</strong>
-              Crea un bloque nuevo con puesto, fechas, empresa y descripción. Puedes borrar cualquier bloque que sobre pulsando la <strong>✕</strong> de su esquina derecha.
-            </div>
-            <div class="help-card">
-              <strong>Restaurar ejemplo</strong>
-              Borra tus cambios y vuelve a dejar la plantilla con los textos de ejemplo originales por si quieres empezar de cero.
-            </div>
-            <div class="help-card">
-              <strong>Exportar a Word (.docx)</strong>
-              Descarga un archivo editable (<code>Mi_Curriculum.docx</code>) válido para abrir tanto en <strong>Microsoft Word</strong> como en <strong>Google Docs</strong> o LibreOffice.
-            </div>
-            <div class="help-card">
-              <strong>Exportar a PDF</strong>
-              Abre la ventana de impresión. Elige <strong>«Guardar como PDF»</strong> como destino para obtener un documento listo para enviar por correo o subir a portales de empleo.
-            </div>
+            <div class="help-card"><strong>Escribir sobre la hoja</strong>Haz clic directamente encima de cualquier texto y escribe tus propios datos.</div>
+            <div class="help-card"><strong>Estilo visual</strong>Cambia colores y diseño entre 4 plantillas.</div>
+            <div class="help-card"><strong>Tamaño texto (A- / A+)</strong>Ajusta la letra para que quepa en 1 página A4.</div>
+            <div class="help-card"><strong>+ Añadir foto / ✕ Quitar</strong>Inserta una foto (PNG o JPG) o elimínala.</div>
+            <div class="help-card"><strong>+ Añadir experiencia / formación</strong>Crea bloques nuevos o bórralos con la ✕.</div>
+            <div class="help-card"><strong>Restaurar ejemplo</strong>Vuelve a la plantilla original.</div>
+            <div class="help-card"><strong>Exportar a Word (.docx)</strong>Descarga un archivo editable en Word, Google Docs o LibreOffice.</div>
+            <div class="help-card"><strong>Exportar a PDF</strong>Elige «Guardar como PDF» en la ventana de impresión.</div>
           </div>
-          <div class="help-tip">
-            <strong>Privacidad 100 % local:</strong> Tus datos y tu foto no se envían a ningún servidor de internet. Si cierras o recargas la página sin descargar tu PDF o Word, los cambios se perderán.
-          </div>
+          <div class="help-tip"><strong>Privacidad 100 % local:</strong> Tus datos y tu foto no se envían a ningún servidor. Si recargas la página sin descargar, se pierden.</div>
         </div>
 
-        <!-- PESTAÑA 2: APARTADOS -->
         <div id="tabApartados" class="help-panel">
           <h3>¿Qué poner en cada apartado?</h3>
           <ul class="help-list">
-            <li><strong>Cabecera (Nombre, Puesto y Contacto):</strong> Escribe tu nombre y apellidos, el puesto al que aspiras (ej. <em>Dependiente/a, Operario/a de almacén, Administrativo/a</em>), tu teléfono, correo electrónico, ciudad y disponibilidad (ej. <em>Incorporación inmediata, Carnet B</em>).</li>
-            <li><strong>Perfil profesional:</strong> Un párrafo corto de 3 o 4 líneas resumiendo quién eres, tu experiencia o actitud (puntualidad, ganas de aprender, trato con el público) y qué tipo de trabajo buscas.</li>
-            <li><strong>Experiencia laboral:</strong> Empieza por el trabajo más reciente arriba y ve hacia atrás. Indica el puesto, fechas, empresa y 2 o 3 tareas concretas que realizabas.</li>
-            <li><strong>Formación:</strong> Pon tus estudios principales (ESO, Bachillerato, FP, Grado) y cursos cortos o carnets profesionales (ej. <em>Manipulador de alimentos, Carretillero, Prevención de riesgos</em>).</li>
-            <li><strong>Habilidades:</strong> Destaca puntos fuertes útiles para el puesto: trabajo en equipo, atención al cliente, manejo de caja, herramientas informáticas, organización, etc.</li>
-            <li><strong>Idiomas:</strong> Indica los idiomas que conoces y tu nivel aproximado (<em>Nativo, Básico, Intermedio o Avanzado</em>).</li>
+            <li><strong>Cabecera:</strong> Nombre, puesto al que aspiras, teléfono, correo, ciudad y disponibilidad.</li>
+            <li><strong>Perfil profesional:</strong> 3 o 4 líneas resumiendo quién eres y qué buscas.</li>
+            <li><strong>Experiencia laboral:</strong> Del trabajo más reciente al más antiguo, con tareas concretas.</li>
+            <li><strong>Formación:</strong> Estudios y también carnets o cursos (Manipulador de alimentos, Carretillero, PRL...).</li>
+            <li><strong>Habilidades:</strong> Puntos fuertes útiles: trabajo en equipo, atención al cliente, herramientas...</li>
+            <li><strong>Idiomas:</strong> Idiomas y nivel aproximado.</li>
           </ul>
-          <div class="help-tip">
-            <strong>Truco:</strong> También puedes hacer clic sobre los títulos de las secciones (por ejemplo, cambiar <em>«Formación»</em> por <em>«Estudios y Cursos»</em>) para adaptarlos a tu perfil.
-          </div>
         </div>
 
-        <!-- PESTAÑA 3: CONSEJOS -->
         <div id="tabConsejos" class="help-panel">
           <h3>Consejos básicos para hacer un buen currículum</h3>
           <ul class="help-list">
-            <li><strong>Intenta que ocupe 1 sola página:</strong> Los reclutadores dedican pocos segundos a cada CV. Usa los botones <strong>A-</strong> y <strong>A+</strong> para ajustar el texto a una página limpia.</li>
-            <li><strong>Orden cronológico inverso:</strong> Coloca siempre tu último trabajo o tu título más reciente en primer lugar.</li>
-            <li><strong>Sé concreto con lo que sabes hacer:</strong> En lugar de poner solo «Trabajé en una tienda», especifica «Atención al cliente, cobro en caja, reposición de mercancía y control de inventario».</li>
-            <li><strong>Si no tienes experiencia laboral:</strong> No pasa nada. Destaca tus ganas de trabajar, tu formación, prácticas, voluntariado o responsabilidades personales en el apartado de <em>Perfil profesional</em> y <em>Habilidades</em>.</li>
-            <li><strong>Revisa tus datos de contacto y la ortografía:</strong> Comprueba dos veces que tu número de teléfono y tu correo electrónico no tengan erratas antes de descargar el archivo.</li>
-            <li><strong>Envía siempre en PDF:</strong> Cuando envíes el currículum a una empresa, manda preferiblemente el <strong>PDF</strong> para que no se descoloque en ningún ordenador o móvil. Guarda el <strong>Word (.docx)</strong> para ti por si quieres modificarlo más adelante.</li>
+            <li><strong>Intenta que ocupe 1 sola página:</strong> Usa A- / A+ para ajustarlo.</li>
+            <li><strong>Orden cronológico inverso:</strong> Lo más reciente primero.</li>
+            <li><strong>Sé concreto:</strong> Describe tareas concretas que sabes hacer.</li>
+            <li><strong>Sin experiencia:</strong> Destaca actitud, prácticas, voluntariado o habilidades.</li>
+            <li><strong>Revisa contacto y ortografía.</strong></li>
+            <li><strong>Envía siempre en PDF:</strong> Guarda el Word para ti por si quieres editarlo.</li>
           </ul>
         </div>
       </div>
@@ -603,14 +313,10 @@
 
   <div class="sheet-wrapper">
     <main id="cvSheet" class="cv-sheet theme-clasico">
-      
       <div class="cv-container">
-        
         <aside class="sidebar">
-          
           <header class="header">
             <div class="header-content">
-              
               <div class="photo-block oculto" id="photoBlock">
                 <div class="photo-frame">
                   <img id="profilePhoto" alt="Foto de perfil" style="display: none;" />
@@ -635,11 +341,9 @@
               </div>
             </div>
           </header>
-
         </aside>
 
         <div class="main-content">
-          
           <section class="section" id="profileSection">
             <h2 class="section-title" contenteditable="true">Perfil profesional</h2>
             <p class="entry-desc" contenteditable="true">
@@ -696,7 +400,6 @@
                 Puntualidad, trabajo en equipo, manejo de herramientas, atención al público...
               </p>
             </section>
-
             <section class="section" id="languagesSection">
               <h2 class="section-title" contenteditable="true">Idiomas</h2>
               <p class="entry-desc" contenteditable="true">
@@ -704,71 +407,32 @@
               </p>
             </section>
           </div>
-
         </div>
       </div>
     </main>
   </div>
 
   <script>
-    // --- VENTANA DESPLEGABLE DE AYUDA ---
     function toggleHelp(show) {
       const overlay = document.getElementById("helpOverlay");
-      if (show) {
-        overlay.classList.add("open");
-      } else {
-        overlay.classList.remove("open");
-      }
+      if (show) overlay.classList.add("open"); else overlay.classList.remove("open");
     }
-
-    function closeHelpOnBackdrop(event) {
-      if (event.target.id === "helpOverlay") {
-        toggleHelp(false);
-      }
-    }
-
+    function closeHelpOnBackdrop(event) { if (event.target.id === "helpOverlay") toggleHelp(false); }
     function switchHelpTab(panelId, btn) {
       document.querySelectorAll(".help-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".help-tab").forEach(t => t.classList.remove("active"));
       document.getElementById(panelId).classList.add("active");
       btn.classList.add("active");
     }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") toggleHelp(false); });
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        toggleHelp(false);
-      }
-    });
-
-    // --- CONFIGURACIÓN DE TEMAS ---
     const THEME_CONFIG = {
-      "theme-clasico": {
-        primary: "1E3A8A",
-        accent: "2563EB",
-        font: "Calibri",
-        align: "left"
-      },
-      "theme-editorial": {
-        primary: "3F2E21",
-        accent: "8C5A3C",
-        font: "Georgia",
-        align: "center"
-      },
-      "theme-moderno": {
-        primary: "0F766E",
-        accent: "0D9488",
-        font: "Calibri",
-        align: "left"
-      },
-      "theme-creativo": {
-        primary: "8C5A6B",
-        accent: "D4A3B3",
-        font: "Calibri",
-        align: "center"
-      }
+      "theme-clasico": { primary: "1E3A8A", accent: "2563EB", font: "Calibri", align: "left" },
+      "theme-editorial": { primary: "3F2E21", accent: "8C5A3C", font: "Georgia", align: "center" },
+      "theme-moderno": { primary: "0F766E", accent: "0D9488", font: "Calibri", align: "left" },
+      "theme-creativo": { primary: "8C5A6B", accent: "D4A3B3", font: "Calibri", align: "center" }
     };
 
-    // --- CONTROL DE TAMAÑO DE LETRA ---
     let currentFontSize = 16;
     const cvSheet = document.getElementById("cvSheet");
 
@@ -779,38 +443,25 @@
       cvSheet.style.fontSize = currentFontSize + "px";
     }
 
-    // --- CAMBIO DE TEMA ---
     function changeTheme(themeClass) {
       const sidebar = cvSheet.querySelector(".sidebar");
       const skillsContainer = cvSheet.querySelector(".skills-container");
-
       cvSheet.classList.remove("theme-clasico", "theme-editorial", "theme-moderno", "theme-creativo");
       cvSheet.classList.add(themeClass);
-
-      if (themeClass === "theme-creativo") {
-        sidebar.appendChild(skillsContainer);
-      } else {
-        cvSheet.querySelector(".main-content").appendChild(skillsContainer);
-      }
+      if (themeClass === "theme-creativo") sidebar.appendChild(skillsContainer);
+      else cvSheet.querySelector(".main-content").appendChild(skillsContainer);
     }
 
     function getActiveThemeKey() {
-      for (const key of Object.keys(THEME_CONFIG)) {
-        if (cvSheet.classList.contains(key)) return key;
-      }
+      for (const key of Object.keys(THEME_CONFIG)) if (cvSheet.classList.contains(key)) return key;
       return "theme-clasico";
     }
 
-    // =========================================================================
-    // EMPAQUETADOR ZIP SIN DEPENDENCIAS EXTERNAS (PARA GENERAR .DOCX REAL)
-    // =========================================================================
     const CRC_TABLE = (() => {
       const table = new Uint32Array(256);
       for (let i = 0; i < 256; i++) {
         let c = i;
-        for (let k = 0; k < 8; k++) {
-          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-        }
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
         table[i] = c;
       }
       return table;
@@ -818,18 +469,14 @@
 
     function crc32(bytes) {
       let crc = 0xFFFFFFFF;
-      for (let i = 0; i < bytes.length; i++) {
-        crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
-      }
+      for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
       return (crc ^ 0xFFFFFFFF) >>> 0;
     }
 
     function createZipBlob(files) {
       const encoder = new TextEncoder();
-      const localParts = [];
-      const centralParts = [];
+      const localParts = [], centralParts = [];
       let offset = 0;
-
       for (const file of files) {
         const nameBytes = encoder.encode(file.name);
         const dataBytes = typeof file.data === "string" ? encoder.encode(file.data) : file.data;
@@ -838,91 +485,42 @@
 
         const localHeader = new Uint8Array(30 + nameBytes.length);
         const lv = new DataView(localHeader.buffer);
-        lv.setUint32(0, 0x04034b50, true);
-        lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true);
-        lv.setUint16(8, 0, true);
-        lv.setUint16(10, 0, true);
-        lv.setUint16(12, 0x0021, true);
-        lv.setUint32(14, crc, true);
-        lv.setUint32(18, size, true);
-        lv.setUint32(22, size, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lv.setUint16(28, 0, true);
+        lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true); lv.setUint16(10, 0, true); lv.setUint16(12, 0x0021, true);
+        lv.setUint32(14, crc, true); lv.setUint32(18, size, true); lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
         localHeader.set(nameBytes, 30);
-
         localParts.push(localHeader, dataBytes);
 
         const centralHeader = new Uint8Array(46 + nameBytes.length);
         const cv = new DataView(centralHeader.buffer);
-        cv.setUint32(0, 0x02014b50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
-        cv.setUint16(12, 0, true);
-        cv.setUint16(14, 0x0021, true);
-        cv.setUint32(16, crc, true);
-        cv.setUint32(20, size, true);
-        cv.setUint32(24, size, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint16(30, 0, true);
-        cv.setUint16(32, 0, true);
-        cv.setUint16(34, 0, true);
-        cv.setUint16(36, 0, true);
-        cv.setUint32(38, 0, true);
-        cv.setUint32(42, offset, true);
+        cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true); cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x0021, true); cv.setUint32(16, crc, true); cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true); cv.setUint16(28, nameBytes.length, true); cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true); cv.setUint16(34, 0, true); cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
         centralHeader.set(nameBytes, 46);
-
         centralParts.push(centralHeader);
         offset += localHeader.length + size;
       }
-
       const centralStart = offset;
       let centralSize = 0;
       for (const c of centralParts) centralSize += c.length;
-
       const eocd = new Uint8Array(22);
       const ev = new DataView(eocd.buffer);
-      ev.setUint32(0, 0x06054b50, true);
-      ev.setUint16(4, 0, true);
-      ev.setUint16(6, 0, true);
-      ev.setUint16(8, files.length, true);
-      ev.setUint16(10, files.length, true);
-      ev.setUint32(12, centralSize, true);
-      ev.setUint32(16, centralStart, true);
-      ev.setUint16(20, 0, true);
+      ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true); ev.setUint32(16, centralStart, true); ev.setUint16(20, 0, true);
 
-      return new Blob(
-        [...localParts, ...centralParts, eocd],
-        { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }
-      );
+      return new Blob([...localParts, ...centralParts, eocd], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
     }
 
-    // =========================================================================
-    // GENERADOR DE XML OPENXML (.DOCX) COMPATIBLE CON GOOGLE DOCS Y WORD
-    // =========================================================================
     function xmlEscape(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&apos;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
     }
-
-    function cleanText(el) {
-      if (!el) return "";
-      return el.innerText.replace(/\r?\n+/g, " ").replace(/\s+/g, " ").trim();
-    }
-
-    function cleanMultilineText(el) {
-      if (!el) return [];
-      return el.innerText
-        .split(/\r?\n/)
-        .map(line => line.trim())
-        .filter(Boolean);
-    }
+    function cleanText(el) { return el ? el.innerText.replace(/\r?\n+/g, " ").replace(/\s+/g, " ").trim() : ""; }
+    function cleanMultilineText(el) { return el ? el.innerText.split(/\r?\n/).map(l => l.trim()).filter(Boolean) : []; }
 
     function wParagraph(runsXml, opts = {}) {
       const align = opts.align ? `<w:jc w:val="${opts.align}"/>` : "";
@@ -931,30 +529,14 @@
       const lineSpacing = opts.line || 260;
 
       let borders = "";
-      if (opts.borderBottom) {
-        borders += `<w:bottom w:val="single" w:sz="${opts.borderSize || 12}" w:space="4" w:color="${opts.borderBottom}"/>`;
-      }
-      if (opts.borderLeft) {
-        borders += `<w:left w:val="single" w:sz="${opts.borderSize || 24}" w:space="8" w:color="${opts.borderLeft}"/>`;
-      }
+      if (opts.borderBottom) borders += `<w:bottom w:val="single" w:sz="${opts.borderSize || 12}" w:space="4" w:color="${opts.borderBottom}"/>`;
+      if (opts.borderLeft) borders += `<w:left w:val="single" w:sz="${opts.borderSize || 24}" w:space="8" w:color="${opts.borderLeft}"/>`;
       const pBdr = borders ? `<w:pBdr>${borders}</w:pBdr>` : "";
 
       let tabs = "";
-      if (opts.rightTab) {
-        tabs = `<w:tabs><w:tab w:val="right" w:pos="${opts.rightTab}"/></w:tabs>`;
-      }
+      if (opts.rightTab) tabs = `<w:tabs><w:tab w:val="right" w:pos="${opts.rightTab}"/></w:tabs>`;
 
-      return `
-        <w:p>
-          <w:pPr>
-            ${align}
-            ${pBdr}
-            ${tabs}
-            <w:spacing w:before="${spaceBefore}" w:after="${spaceAfter}" w:line="${lineSpacing}" w:lineRule="auto"/>
-          </w:pPr>
-          ${runsXml}
-        </w:p>
-      `;
+      return `<w:p><w:pPr>${align}${pBdr}${tabs}<w:spacing w:before="${spaceBefore}" w:after="${spaceAfter}" w:line="${lineSpacing}" w:lineRule="auto"/></w:pPr>${runsXml}</w:p>`;
     }
 
     function wRun(text, opts = {}) {
@@ -963,20 +545,7 @@
       const color = opts.color ? `<w:color w:val="${opts.color}"/>` : "";
       const bold = opts.bold ? "<w:b/>" : "";
       const italic = opts.italic ? "<w:i/>" : "";
-
-      return `
-        <w:r>
-          <w:rPr>
-            <w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>
-            ${bold}
-            ${italic}
-            ${color}
-            <w:sz w:val="${halfPts}"/>
-            <w:szCs w:val="${halfPts}"/>
-          </w:rPr>
-          <w:t xml:space="preserve">${xmlEscape(text)}</w:t>
-        </w:r>
-      `;
+      return `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>${bold}${italic}${color}<w:sz w:val="${halfPts}"/><w:szCs w:val="${halfPts}"/></w:rPr><w:t xml:space="preserve">${xmlEscape(text)}</w:t></w:r>`;
     }
 
     function dataUrlToUint8Array(dataUrl) {
@@ -986,50 +555,43 @@
       const ext = mime === "image/png" ? "png" : "jpeg";
       const binary = atob(match[3]);
       const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
-      }
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
       return { bytes, ext, mime };
     }
 
-    function wImageParagraph(rId, widthPx, heightPx, align = "center") {
+    function wImageRun(rId, widthPx, heightPx, isCircle = false) {
       const cx = Math.round(widthPx * 9525);
       const cy = Math.round(heightPx * 9525);
+      const geom = isCircle ? "ellipse" : "rect";
       return `
-        <w:p>
-          <w:pPr>
-            <w:jc w:val="${align}"/>
-            <w:spacing w:before="0" w:after="100"/>
-          </w:pPr>
-          <w:r>
-            <w:drawing>
-              <wp:inline distT="0" distB="0" distL="0" distR="0"
-                xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
-                <wp:extent cx="${cx}" cy="${cy}"/>
-                <wp:docPr id="1" name="FotoPerfil"/>
-                <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
-                  <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
-                    <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
-                      <pic:nvPicPr>
-                        <pic:cNvPr id="0" name="profile.${rId}"/>
-                        <pic:cNvPicPr/>
-                      </pic:nvPicPr>
-                      <pic:blipFill>
-                        <a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/>
-                        <a:stretch><a:fillRect/></a:stretch>
-                      </pic:blipFill>
-                      <pic:spPr>
-                        <a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm>
-                        <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
-                      </pic:spPr>
-                    </pic:pic>
-                  </a:graphicData>
-                </a:graphic>
-              </wp:inline>
-            </w:drawing>
-          </w:r>
-        </w:p>
+        <w:r>
+          <w:drawing>
+            <wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+              <wp:extent cx="${cx}" cy="${cy}"/>
+              <wp:docPr id="1" name="FotoPerfil"/>
+              <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+                <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                    <pic:nvPicPr><pic:cNvPr id="0" name="profile.${rId}"/><pic:cNvPicPr/></pic:nvPicPr>
+                    <pic:blipFill>
+                      <a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/>
+                      <a:stretch><a:fillRect/></a:stretch>
+                    </pic:blipFill>
+                    <pic:spPr>
+                      <a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm>
+                      <a:prstGeom prst="${geom}"><a:avLst/></a:prstGeom>
+                    </pic:spPr>
+                  </pic:pic>
+                </a:graphicData>
+              </a:graphic>
+            </wp:inline>
+          </w:drawing>
+        </w:r>
       `;
+    }
+
+    function wImageParagraph(rId, widthPx, heightPx, align = "center", isCircle = false) {
+      return wParagraph(wImageRun(rId, widthPx, heightPx, isCircle), { align, before: 0, after: 100 });
     }
 
     function collectEntries(containerId) {
@@ -1055,7 +617,6 @@
         wRun(title.toUpperCase(), { font, sizePt: basePt * 0.95, bold: true, color: titleColor || primary }),
         { before: 140, after: 70, borderBottom: borderColor || "D1D5DB", borderSize: 6 }
       );
-
       for (const item of entries) {
         if (item.title || item.date) {
           const runs = wRun(item.title, { font, sizePt: basePt * 0.95, bold: true, color: headerColor || "111827" })
@@ -1068,12 +629,43 @@
           xml += wParagraph(runs, { before: 0, after: 30, rightTab });
         }
         for (const line of item.descLines) {
-          xml += wParagraph(
-            wRun(line, { font, sizePt: basePt * 0.88, color: bodyColor || "1F2937" }),
-            { before: 0, after: 70 }
-          );
+          xml += wParagraph(wRun(line, { font, sizePt: basePt * 0.88, color: bodyColor || "1F2937" }), { before: 0, after: 70 });
         }
       }
+      return xml;
+    }
+
+    function buildSingleColumnBody(profileTitle, profileLines, expTitle, expEntries, eduTitle, eduEntries, skillsTitle, skillsLines, langTitle, langLines, opts) {
+      const { primary, font, basePt, rightTab } = opts;
+      let xml = "";
+      xml += wParagraph(wRun(profileTitle.toUpperCase(), { font, sizePt: basePt * 0.95, bold: true, color: primary }), { before: 80, after: 60, borderBottom: "D1D5DB", borderSize: 6 });
+      for (const line of profileLines) xml += wParagraph(wRun(line, { font, sizePt: basePt * 0.88, color: "1F2937" }), { before: 0, after: 80 });
+      xml += buildSectionXml(expTitle, expEntries, { primary, font, basePt, rightTab });
+      xml += buildSectionXml(eduTitle, eduEntries, { primary, font, basePt, rightTab });
+
+      let skillColXml = wParagraph(wRun(skillsTitle.toUpperCase(), { font, sizePt: basePt * 0.95, bold: true, color: primary }), { before: 40, after: 60, borderBottom: "D1D5DB", borderSize: 6 });
+      for (const line of skillsLines) skillColXml += wParagraph(wRun(line, { font, sizePt: basePt * 0.88, color: "1F2937" }), { before: 0, after: 50 });
+
+      let langColXml = wParagraph(wRun(langTitle.toUpperCase(), { font, sizePt: basePt * 0.95, bold: true, color: primary }), { before: 40, after: 60, borderBottom: "D1D5DB", borderSize: 6 });
+      for (const line of langLines) langColXml += wParagraph(wRun(line, { font, sizePt: basePt * 0.88, color: "1F2937" }), { before: 0, after: 50 });
+
+      xml += `
+        <w:tbl>
+          <w:tblPr>
+            <w:tblW w:w="${rightTab}" w:type="dxa"/>
+            <w:tblBorders>
+              <w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+              <w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+              <w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+            </w:tblBorders>
+          </w:tblPr>
+          <w:tblGrid><w:gridCol w:w="${Math.floor(rightTab/2)}"/><w:gridCol w:w="${Math.ceil(rightTab/2)}"/></w:tblGrid>
+          <w:tr>
+            <w:tc><w:tcPr><w:tcW w:w="${Math.floor(rightTab/2)}" w:type="dxa"/><w:tcMar><w:right w:w="160" w:type="dxa"/></w:tcMar></w:tcPr>${skillColXml}</w:tc>
+            <w:tc><w:tcPr><w:tcW w:w="${Math.ceil(rightTab/2)}" w:type="dxa"/><w:tcMar><w:left w:w="160" w:type="dxa"/></w:tcMar></w:tcPr>${langColXml}</w:tc>
+          </w:tr>
+        </w:tbl>
+      `;
       return xml;
     }
 
@@ -1084,9 +676,7 @@
 
       const name = cleanText(cvSheet.querySelector(".name"));
       const role = cleanText(cvSheet.querySelector(".role"));
-      const contacts = Array.from(cvSheet.querySelectorAll(".contact-row span"))
-        .map(s => cleanText(s))
-        .filter(Boolean);
+      const contacts = Array.from(cvSheet.querySelectorAll(".contact-row span")).map(s => cleanText(s)).filter(Boolean);
 
       const profileSec = document.getElementById("profileSection");
       const profileTitle = cleanText(profileSec.querySelector(".section-title"));
@@ -1120,281 +710,98 @@
 
       if (isCreative) {
         let leftXml = "";
-        if (imgData) {
-          const imgScale = currentFontSize / 16;
-          leftXml += wImageParagraph("rId4", Math.round(125 * imgScale), Math.round(125 * imgScale), "center");
-        }
-        leftXml += wParagraph(
-          wRun(name, { font: cfg.font, sizePt: basePt * 1.55, bold: true, color: "FFFFFF" }),
-          { align: "center", before: 40, after: 40 }
-        );
-        if (role) {
-          leftXml += wParagraph(
-            wRun(role, { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: "F3F4F6" }),
-            { align: "center", before: 0, after: 120 }
-          );
-        }
-        for (const c of contacts) {
-          leftXml += wParagraph(
-            wRun(c, { font: cfg.font, sizePt: basePt * 0.82, color: "F3F4F6" }),
-            { align: "center", before: 0, after: 35 }
-          );
-        }
+        if (imgData) leftXml += wImageParagraph("rId4", 95, 95, "center", true);
+        leftXml += wParagraph(wRun(name, { font: cfg.font, sizePt: basePt * 1.55, bold: true, color: "FFFFFF" }), { align: "center", before: 40, after: 40 });
+        if (role) leftXml += wParagraph(wRun(role, { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: "F3F4F6" }), { align: "center", before: 0, after: 120 });
+        for (const c of contacts) leftXml += wParagraph(wRun(c, { font: cfg.font, sizePt: basePt * 0.82, color: "F3F4F6" }), { align: "center", before: 0, after: 35 });
 
-        leftXml += wParagraph(
-          wRun(skillsTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.9, bold: true, color: "FFFFFF" }),
-          { before: 180, after: 60, borderBottom: "D4A3B3", borderSize: 6 }
-        );
-        for (const line of skillsLines) {
-          leftXml += wParagraph(
-            wRun(line, { font: cfg.font, sizePt: basePt * 0.85, color: "FFFFFF" }),
-            { before: 0, after: 60 }
-          );
-        }
+        leftXml += wParagraph(wRun(skillsTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.9, bold: true, color: "FFFFFF" }), { before: 180, after: 60, borderBottom: "D4A3B3", borderSize: 6 });
+        for (const line of skillsLines) leftXml += wParagraph(wRun(line, { font: cfg.font, sizePt: basePt * 0.85, color: "FFFFFF" }), { before: 0, after: 60 });
 
-        leftXml += wParagraph(
-          wRun(langTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.9, bold: true, color: "FFFFFF" }),
-          { before: 140, after: 60, borderBottom: "D4A3B3", borderSize: 6 }
-        );
-        for (const line of langLines) {
-          leftXml += wParagraph(
-            wRun(line, { font: cfg.font, sizePt: basePt * 0.85, color: "FFFFFF" }),
-            { before: 0, after: 60 }
-          );
-        }
+        leftXml += wParagraph(wRun(langTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.9, bold: true, color: "FFFFFF" }), { before: 140, after: 60, borderBottom: "D4A3B3", borderSize: 6 });
+        for (const line of langLines) leftXml += wParagraph(wRun(line, { font: cfg.font, sizePt: basePt * 0.85, color: "FFFFFF" }), { before: 0, after: 60 });
 
         let rightXml = "";
-        rightXml += wParagraph(
-          wRun(profileTitle, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: "1F2937" }),
-          { before: 0, after: 60, borderBottom: "333333", borderSize: 8 }
-        );
-        for (const line of profileLines) {
-          rightXml += wParagraph(
-            wRun(line, { font: cfg.font, sizePt: basePt * 0.88, color: "1F2937" }),
-            { before: 0, after: 80 }
-          );
-        }
+        rightXml += wParagraph(wRun(profileTitle, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: "1F2937" }), { before: 0, after: 60, borderBottom: "333333", borderSize: 8 });
+        for (const line of profileLines) rightXml += wParagraph(wRun(line, { font: cfg.font, sizePt: basePt * 0.88, color: "1F2937" }), { before: 0, after: 80 });
 
-        rightXml += buildSectionXml(expTitle, expEntries, {
-          primary: cfg.primary,
-          font: cfg.font,
-          basePt,
-          rightTab: 6900,
-          titleColor: "1F2937",
-          borderColor: "333333",
-          headerColor: cfg.primary,
-          subColor: "4B5563",
-          bodyColor: "1F2937"
-        });
-
-        rightXml += buildSectionXml(eduTitle, eduEntries, {
-          primary: cfg.primary,
-          font: cfg.font,
-          basePt,
-          rightTab: 6900,
-          titleColor: "1F2937",
-          borderColor: "333333",
-          headerColor: cfg.primary,
-          subColor: "4B5563",
-          bodyColor: "1F2937"
-        });
+        rightXml += buildSectionXml(expTitle, expEntries, { primary: cfg.primary, font: cfg.font, basePt, rightTab: 6900, titleColor: "1F2937", borderColor: "333333", headerColor: cfg.primary, subColor: "4B5563", bodyColor: "1F2937" });
+        rightXml += buildSectionXml(eduTitle, eduEntries, { primary: cfg.primary, font: cfg.font, basePt, rightTab: 6900, titleColor: "1F2937", borderColor: "333333", headerColor: cfg.primary, subColor: "4B5563", bodyColor: "1F2937" });
 
         bodyXml = `
           <w:tbl>
             <w:tblPr>
               <w:tblW w:w="10800" w:type="dxa"/>
               <w:tblBorders>
-                <w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                <w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                <w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                <w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                <w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                <w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                <w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>
               </w:tblBorders>
             </w:tblPr>
-            <w:tblGrid>
-              <w:gridCol w:w="3450"/>
-              <w:gridCol w:w="7350"/>
-            </w:tblGrid>
+            <w:tblGrid><w:gridCol w:w="3450"/><w:gridCol w:w="7350"/></w:tblGrid>
             <w:tr>
-              <w:tc>
-                <w:tcPr>
-                  <w:tcW w:w="3450" w:type="dxa"/>
-                  <w:shd w:val="clear" w:color="auto" w:fill="${cfg.primary}"/>
-                  <w:tcMar>
-                    <w:top w:w="280" w:type="dxa"/>
-                    <w:left w:w="220" w:type="dxa"/>
-                    <w:bottom w:w="280" w:type="dxa"/>
-                    <w:right w:w="220" w:type="dxa"/>
-                  </w:tcMar>
-                </w:tcPr>
-                ${leftXml}
-              </w:tc>
-              <w:tc>
-                <w:tcPr>
-                  <w:tcW w:w="7350" w:type="dxa"/>
-                  <w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/>
-                  <w:tcMar>
-                    <w:top w:w="280" w:type="dxa"/>
-                    <w:left w:w="260" w:type="dxa"/>
-                    <w:bottom w:w="280" w:type="dxa"/>
-                    <w:right w:w="220" w:type="dxa"/>
-                  </w:tcMar>
-                </w:tcPr>
-                ${rightXml}
-              </w:tc>
+              <w:tc><w:tcPr><w:tcW w:w="3450" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="${cfg.primary}"/><w:tcMar><w:top w:w="280" w:type="dxa"/><w:left w:w="220" w:type="dxa"/><w:bottom w:w="280" w:type="dxa"/><w:right w:w="220" w:type="dxa"/></w:tcMar></w:tcPr>${leftXml}</w:tc>
+              <w:tc><w:tcPr><w:tcW w:w="7350" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/><w:tcMar><w:top w:w="280" w:type="dxa"/><w:left w:w="260" w:type="dxa"/><w:bottom w:w="280" w:type="dxa"/><w:right w:w="220" w:type="dxa"/></w:tcMar></w:tcPr>${rightXml}</w:tc>
             </w:tr>
           </w:tbl>
         `;
-      } else {
+      } else if (themeKey === "theme-editorial") {
         const RIGHT_TAB = 9638;
+        if (imgData) bodyXml += wImageParagraph("rId4", 90, 90, "center", true);
+        bodyXml += wParagraph(wRun(name, { font: cfg.font, sizePt: basePt * 1.75, bold: true, color: cfg.primary }), { align: "center", before: 0, after: 30 });
+        if (role) bodyXml += wParagraph(wRun(role, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: cfg.accent }), { align: "center", before: 0, after: 50 });
+        if (contacts.length > 0) bodyXml += wParagraph(wRun(contacts.join("   •   "), { font: cfg.font, sizePt: basePt * 0.85, color: "4B5563" }), { align: "center", before: 0, after: 140, borderBottom: cfg.primary, borderSize: 12 });
+        bodyXml += buildSingleColumnBody(profileTitle, profileLines, expTitle, expEntries, eduTitle, eduEntries, skillsTitle, skillsLines, langTitle, langLines, { primary: cfg.primary, font: cfg.font, basePt, rightTab: RIGHT_TAB });
+      } else {
+        // CLÁSICO y MODERNO
+        const RIGHT_TAB = 9638;
+        const isModerno = themeKey === "theme-moderno";
 
-        if (imgData && themeKey === "theme-editorial") {
-          const imgScale = currentFontSize / 16;
-          bodyXml += wImageParagraph("rId4", Math.round(105 * imgScale), Math.round(105 * imgScale), "center");
+        let leftHeaderXml = "";
+        leftHeaderXml += wParagraph(wRun(name, { font: cfg.font, sizePt: basePt * 1.75, bold: true, color: cfg.primary }), { align: "left", before: 0, after: 20, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 });
+        if (role) leftHeaderXml += wParagraph(wRun(role, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: cfg.accent }), { align: "left", before: 0, after: 40, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 });
+        if (contacts.length > 0) leftHeaderXml += wParagraph(wRun(contacts.join("   •   "), { font: cfg.font, sizePt: basePt * 0.85, color: "4B5563" }), { align: "left", before: 0, after: 0, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 });
+
+        if (imgData) {
+          // Tabla de 2 columnas SIN borde inferior (lo ponemos en un párrafo aparte debajo para que sea continuo)
+          bodyXml += `
+            <w:tbl>
+              <w:tblPr>
+                <w:tblW w:w="${RIGHT_TAB}" w:type="dxa"/>
+                <w:tblBorders>
+                  <w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                  <w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                  <w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+                </w:tblBorders>
+              </w:tblPr>
+              <w:tblGrid><w:gridCol w:w="7700"/><w:gridCol w:w="${RIGHT_TAB - 7700}"/></w:tblGrid>
+              <w:tr>
+                <w:tc><w:tcPr><w:tcW w:w="7700" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${leftHeaderXml}</w:tc>
+                <w:tc><w:tcPr><w:tcW w:w="${RIGHT_TAB - 7700}" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>${wImageParagraph("rId4", 85, 85, "right", true)}</w:tc>
+              </w:tr>
+            </w:tbl>
+          `;
+          // Línea azul continua debajo de la tabla (excepto Moderno que no tiene línea inferior)
+          if (!isModerno) {
+            bodyXml += wParagraph("", { before: 0, after: 120, borderBottom: cfg.primary, borderSize: 12 });
+          } else {
+            bodyXml += wParagraph("", { before: 0, after: 120 });
+          }
+        } else {
+          // Sin foto: párrafos normales con borde inferior continuo
+          bodyXml += wParagraph(wRun(name, { font: cfg.font, sizePt: basePt * 1.75, bold: true, color: cfg.primary }), { align: "left", before: 0, after: 20, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 });
+          if (role) bodyXml += wParagraph(wRun(role, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: cfg.accent }), { align: "left", before: 0, after: 40, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 });
+          if (contacts.length > 0) bodyXml += wParagraph(wRun(contacts.join("   •   "), { font: cfg.font, sizePt: basePt * 0.85, color: "4B5563" }), { align: "left", before: 0, after: 140, borderBottom: isModerno ? null : cfg.primary, borderLeft: isModerno ? cfg.primary : null, borderSize: isModerno ? 24 : 12 });
         }
 
-        const headerOpts = {
-          align: cfg.align,
-          before: 0,
-          after: 30,
-          borderLeft: themeKey === "theme-moderno" ? cfg.primary : null,
-          borderSize: 24
-        };
-
-        bodyXml += wParagraph(
-          wRun(name, { font: cfg.font, sizePt: basePt * 1.75, bold: true, color: cfg.primary }),
-          headerOpts
-        );
-
-        if (role) {
-          bodyXml += wParagraph(
-            wRun(role, { font: cfg.font, sizePt: basePt * 1.0, bold: true, color: cfg.accent }),
-            {
-              align: cfg.align,
-              before: 0,
-              after: 50,
-              borderLeft: themeKey === "theme-moderno" ? cfg.primary : null,
-              borderSize: 24
-            }
-          );
-        }
-
-        if (contacts.length > 0) {
-          bodyXml += wParagraph(
-            wRun(contacts.join("   •   "), { font: cfg.font, sizePt: basePt * 0.85, color: "4B5563" }),
-            {
-              align: cfg.align,
-              before: 0,
-              after: 140,
-              borderBottom: themeKey !== "theme-moderno" ? cfg.primary : null,
-              borderLeft: themeKey === "theme-moderno" ? cfg.primary : null,
-              borderSize: themeKey === "theme-moderno" ? 24 : 12
-            }
-          );
-        }
-
-        if (imgData && themeKey !== "theme-editorial") {
-          const imgScale = currentFontSize / 16;
-          bodyXml += wImageParagraph("rId4", Math.round(105 * imgScale), Math.round(105 * imgScale), "left");
-        }
-
-        bodyXml += wParagraph(
-          wRun(profileTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: cfg.primary }),
-          { before: 80, after: 60, borderBottom: "D1D5DB", borderSize: 6 }
-        );
-        for (const line of profileLines) {
-          bodyXml += wParagraph(
-            wRun(line, { font: cfg.font, sizePt: basePt * 0.88, color: "1F2937" }),
-            { before: 0, after: 80 }
-          );
-        }
-
-        bodyXml += buildSectionXml(expTitle, expEntries, {
-          primary: cfg.primary,
-          font: cfg.font,
-          basePt,
-          rightTab: RIGHT_TAB
-        });
-
-        bodyXml += buildSectionXml(eduTitle, eduEntries, {
-          primary: cfg.primary,
-          font: cfg.font,
-          basePt,
-          rightTab: RIGHT_TAB
-        });
-
-        let skillColXml = wParagraph(
-          wRun(skillsTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: cfg.primary }),
-          { before: 40, after: 60, borderBottom: "D1D5DB", borderSize: 6 }
-        );
-        for (const line of skillsLines) {
-          skillColXml += wParagraph(
-            wRun(line, { font: cfg.font, sizePt: basePt * 0.88, color: "1F2937" }),
-            { before: 0, after: 50 }
-          );
-        }
-
-        let langColXml = wParagraph(
-          wRun(langTitle.toUpperCase(), { font: cfg.font, sizePt: basePt * 0.95, bold: true, color: cfg.primary }),
-          { before: 40, after: 60, borderBottom: "D1D5DB", borderSize: 6 }
-        );
-        for (const line of langLines) {
-          langColXml += wParagraph(
-            wRun(line, { font: cfg.font, sizePt: basePt * 0.88, color: "1F2937" }),
-            { before: 0, after: 50 }
-          );
-        }
-
-        bodyXml += `
-          <w:tbl>
-            <w:tblPr>
-              <w:tblW w:w="${RIGHT_TAB}" w:type="dxa"/>
-              <w:tblBorders>
-                <w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                <w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                <w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                <w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                <w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-                <w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>
-              </w:tblBorders>
-            </w:tblPr>
-            <w:tblGrid>
-              <w:gridCol w:w="4819"/>
-              <w:gridCol w:w="4819"/>
-            </w:tblGrid>
-            <w:tr>
-              <w:tc>
-                <w:tcPr>
-                  <w:tcW w:w="4819" w:type="dxa"/>
-                  <w:tcMar><w:right w:w="160" w:type="dxa"/></w:tcMar>
-                </w:tcPr>
-                ${skillColXml}
-              </w:tc>
-              <w:tc>
-                <w:tcPr>
-                  <w:tcW w:w="4819" w:type="dxa"/>
-                  <w:tcMar><w:left w:w="160" w:type="dxa"/></w:tcMar>
-                </w:tcPr>
-                ${langColXml}
-              </w:tc>
-            </w:tr>
-          </w:tbl>
-        `;
+        bodyXml += buildSingleColumnBody(profileTitle, profileLines, expTitle, expEntries, eduTitle, eduEntries, skillsTitle, skillsLines, langTitle, langLines, { primary: cfg.primary, font: cfg.font, basePt, rightTab: RIGHT_TAB });
       }
 
       const margin = isCreative ? 550 : 1134;
 
       const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-            xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-  <w:body>
-    ${bodyXml}
-    <w:sectPr>
-      <w:pgSz w:w="11906" w:h="16838"/>
-      <w:pgMar w:top="${margin}" w:right="${margin}" w:bottom="${margin}" w:left="${margin}" w:header="708" w:footer="708" w:gutter="0"/>
-    </w:sectPr>
-  </w:body>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <w:body>${bodyXml}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="${margin}" w:right="${margin}" w:bottom="${margin}" w:left="${margin}" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body>
 </w:document>`;
 
       const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -1419,18 +826,8 @@
 
       const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:docDefaults>
-    <w:rPrDefault>
-      <w:rPr>
-        <w:rFonts w:ascii="${cfg.font}" w:hAnsi="${cfg.font}" w:cs="${cfg.font}"/>
-        <w:sz w:val="22"/>
-        <w:szCs w:val="22"/>
-      </w:rPr>
-    </w:rPrDefault>
-  </w:docDefaults>
-  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
-    <w:name w:val="Normal"/>
-  </w:style>
+  <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${cfg.font}" w:hAnsi="${cfg.font}" w:cs="${cfg.font}"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
 </w:styles>`;
 
       const zipEntries = [
@@ -1440,121 +837,44 @@
         { name: "word/styles.xml", data: stylesXml },
         { name: "word/document.xml", data: documentXml }
       ];
-
-      if (imgData) {
-        zipEntries.push({
-          name: `word/media/profile.${imgData.ext}`,
-          data: imgData.bytes
-        });
-      }
+      if (imgData) zipEntries.push({ name: `word/media/profile.${imgData.ext}`, data: imgData.bytes });
 
       const docxBlob = createZipBlob(zipEntries);
       const url = URL.createObjectURL(docxBlob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "Mi_Curriculum.docx";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = "Mi_Curriculum.docx";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
-    // --- Eliminar bloque ---
-    function removeEntry(btn) {
-      const entry = btn.closest(".entry");
-      if (entry) entry.remove();
-    }
+    function removeEntry(btn) { const entry = btn.closest(".entry"); if (entry) entry.remove(); }
+    function experienceTemplate() { return `<button class="remove-btn" type="button" title="Eliminar bloque" onclick="removeEntry(this)">✕</button><div class="entry-header"><span contenteditable="true">Puesto desempeñado</span><span contenteditable="true">Mes Año – Mes Año</span></div><div class="entry-sub"><span contenteditable="true">Nombre de la empresa</span><span contenteditable="true">Ciudad</span></div><p class="entry-desc" contenteditable="true">Describe tus principales tareas y responsabilidades.</p>`; }
+    function educationTemplate() { return `<button class="remove-btn" type="button" title="Eliminar bloque" onclick="removeEntry(this)">✕</button><div class="entry-header"><span contenteditable="true">Título, curso o certificación</span><span contenteditable="true">Año – Año</span></div><div class="entry-sub"><span contenteditable="true">Universidad, centro o entidad</span><span contenteditable="true">Ciudad</span></div><p class="entry-desc" contenteditable="true">Especialidad, trabajo de fin de grado, menciones o detalles del curso (opcional).</p>`; }
+    function addExperience() { const list = document.getElementById("experienceList"); const article = document.createElement("article"); article.className = "entry"; article.innerHTML = experienceTemplate(); list.appendChild(article); const firstField = article.querySelector('[contenteditable="true"]'); if (firstField) firstField.focus(); }
+    function addEducation() { const list = document.getElementById("educationList"); const article = document.createElement("article"); article.className = "entry"; article.innerHTML = educationTemplate(); list.appendChild(article); const firstField = article.querySelector('[contenteditable="true"]'); if (firstField) firstField.focus(); }
 
-    // --- Plantillas de bloque ---
-    function experienceTemplate() {
-      return `
-        <button class="remove-btn" type="button" title="Eliminar bloque" onclick="removeEntry(this)">✕</button>
-        <div class="entry-header">
-          <span contenteditable="true">Puesto desempeñado</span>
-          <span contenteditable="true">Mes Año – Mes Año</span>
-        </div>
-        <div class="entry-sub">
-          <span contenteditable="true">Nombre de la empresa</span>
-          <span contenteditable="true">Ciudad</span>
-        </div>
-        <p class="entry-desc" contenteditable="true">
-          Describe tus principales tareas y responsabilidades.
-        </p>
-      `;
-    }
-
-    function educationTemplate() {
-      return `
-        <button class="remove-btn" type="button" title="Eliminar bloque" onclick="removeEntry(this)">✕</button>
-        <div class="entry-header">
-          <span contenteditable="true">Título, curso o certificación</span>
-          <span contenteditable="true">Año – Año</span>
-        </div>
-        <div class="entry-sub">
-          <span contenteditable="true">Universidad, centro o entidad</span>
-          <span contenteditable="true">Ciudad</span>
-        </div>
-        <p class="entry-desc" contenteditable="true">
-          Especialidad, trabajo de fin de grado, menciones o detalles del curso (opcional).
-        </p>
-      `;
-    }
-
-    // --- Añadir experiencia ---
-    function addExperience() {
-      const list = document.getElementById("experienceList");
-      const article = document.createElement("article");
-      article.className = "entry";
-      article.innerHTML = experienceTemplate();
-      list.appendChild(article);
-      const firstField = article.querySelector('[contenteditable="true"]');
-      if (firstField) firstField.focus();
-    }
-
-    // --- Añadir formación ---
-    function addEducation() {
-      const list = document.getElementById("educationList");
-      const article = document.createElement("article");
-      article.className = "entry";
-      article.innerHTML = educationTemplate();
-      list.appendChild(article);
-      const firstField = article.querySelector('[contenteditable="true"]');
-      if (firstField) firstField.focus();
-    }
-
-    // --- Cargar foto ---
     function loadPhoto(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      const file = event.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = function (e) {
         const img = document.getElementById("profilePhoto");
-        img.src = e.target.result;
-        img.style.display = "block";
-        
+        img.src = e.target.result; img.style.display = "block";
         document.getElementById("photoBlock").classList.remove("oculto");
         document.getElementById("btnAddPhoto").style.display = "none";
       };
-      reader.readAsDataURL(file); 
+      reader.readAsDataURL(file);
     }
 
-    // --- Quitar foto ---
     function removePhoto() {
       const img = document.getElementById("profilePhoto");
-      img.src = ""; 
-      img.style.display = "none";
-      
+      img.src = ""; img.style.display = "none";
       document.getElementById("photoBlock").classList.add("oculto");
       document.getElementById("btnAddPhoto").style.display = "inline-block";
-      
       document.getElementById("photoInput").value = "";
     }
 
-    // --- Restaurar ejemplo ---
     function resetDemo() {
-      if (confirm("¿Restaurar el currículum de ejemplo? Se perderán los cambios actuales.")) {
-        location.reload();
-      }
+      if (confirm("¿Restaurar el currículum de ejemplo? Se perderán los cambios actuales.")) location.reload();
     }
   </script>
 </body>

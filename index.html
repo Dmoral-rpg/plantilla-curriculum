@@ -217,11 +217,12 @@
       .toolbar, .help-overlay, .remove-btn, .add-item-btn, .photo-controls, .btn-add-photo, .btn-size { display: none !important; }
       .sheet-wrapper { padding: 0; margin: 0; display: block; }
       .cv-sheet { width: 100% !important; max-width: 100% !important; min-height: 100% !important; box-shadow: none !important; margin: 0 !important; }
+      .photo-frame { border-color: var(--primary) !important; }
       .cv-sheet.theme-creativo { padding: 0 !important; }
       .cv-sheet.theme-creativo .cv-container { display: flex !important; }
       .cv-sheet.theme-creativo .sidebar { background-color: #8c5a6b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cv-sheet.theme-creativo .photo-frame { border-color: #ffffff !important; }
       .entry, .section, .header, .photo-block { break-inside: avoid; }
-      .photo-frame { border-color: #ffffff !important; }
     }
   </style>
 </head>
@@ -322,7 +323,7 @@
                   <img id="profilePhoto" alt="Foto de perfil" style="display: none;" />
                 </div>
                 <div class="photo-controls">
-                  <input type="file" id="photoInput" accept="image/png, image/jpeg" style="display:none" onchange="loadPhoto(event)" />
+                  <input type="file" id="photoInput" accept="image/*" style="display:none" />
                   <button type="button" onclick="removePhoto()">✕ Quitar</button>
                 </div>
               </div>
@@ -415,7 +416,13 @@
   <script>
     function toggleHelp(show) {
       const overlay = document.getElementById("helpOverlay");
-      if (show) overlay.classList.add("open"); else overlay.classList.remove("open");
+      if (show) {
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+      } else {
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+      }
     }
     function closeHelpOnBackdrop(event) { if (event.target.id === "helpOverlay") toggleHelp(false); }
     function switchHelpTab(panelId, btn) {
@@ -427,10 +434,10 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape") toggleHelp(false); });
 
     const THEME_CONFIG = {
-      "theme-clasico": { primary: "1E3A8A", accent: "2563EB", font: "Calibri", align: "left" },
-      "theme-editorial": { primary: "3F2E21", accent: "8C5A3C", font: "Georgia", align: "center" },
-      "theme-moderno": { primary: "0F766E", accent: "0D9488", font: "Calibri", align: "left" },
-      "theme-creativo": { primary: "8C5A6B", accent: "D4A3B3", font: "Calibri", align: "center" }
+      "theme-clasico": { primary: "1E3A8A", accent: "2563EB", font: "Calibri", align: "left", photoAlign: "right" },
+      "theme-editorial": { primary: "3F2E21", accent: "8C5A3C", font: "Georgia", align: "center", photoAlign: "center" },
+      "theme-moderno": { primary: "0F766E", accent: "0D9488", font: "Calibri", align: "left", photoAlign: "right" },
+      "theme-creativo": { primary: "8C5A6B", accent: "D4A3B3", font: "Calibri", align: "center", photoAlign: "center" }
     };
 
     let currentFontSize = 16;
@@ -549,9 +556,22 @@
     }
 
     function dataUrlToUint8Array(dataUrl) {
-      const match = /^data:(image\/(png|jpeg|jpg));base64,(.+)$/i.exec(dataUrl || "");
+      let cleanUrl = dataUrl || "";
+      let match = /^data:(image\/(png|jpeg|jpg));base64,(.+)$/i.exec(cleanUrl);
+      if (!match) {
+        const imgEl = document.getElementById("profilePhoto");
+        if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+          const canvas = document.createElement("canvas");
+          canvas.width = imgEl.naturalWidth;
+          canvas.height = imgEl.naturalHeight;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(imgEl, 0, 0);
+          cleanUrl = canvas.toDataURL("image/png");
+          match = /^data:(image\/(png|jpeg|jpg));base64,(.+)$/i.exec(cleanUrl);
+        }
+      }
       if (!match) return null;
-      const mime = match[1].toLowerCase();
+      const mime = match[1].toLowerCase() === "image/jpg" ? "image/jpeg" : match[1].toLowerCase();
       const ext = mime === "image/png" ? "png" : "jpeg";
       const binary = atob(match[3]);
       const bytes = new Uint8Array(binary.length);
@@ -705,7 +725,6 @@
         imgData = dataUrlToUint8Array(imgEl.src);
       }
 
-      // Tamaño proporcional de la foto según el tamaño de letra actual
       const photoSizePx = Math.max(70, Math.min(130, Math.round(currentFontSize * 5.5)));
 
       const isCreative = themeKey === "theme-creativo";
@@ -749,17 +768,13 @@
           </w:tbl>
         `;
       } else {
-        // TODAS LAS PLANTILLAS DE 1 COLUMNA: SIN TABLA EN LA CABECERA
-        // La foto va centrada arriba y se redimensiona proporcionalmente al tamaño del texto.
         const RIGHT_TAB = 9638;
         const isModerno = themeKey === "theme-moderno";
 
-        // 1. Foto centrada (si existe) al principio para no romper nada al editar
         if (imgData) {
-          bodyXml += wImageParagraph("rId4", photoSizePx, photoSizePx, "center", true);
+          bodyXml += wImageParagraph("rId4", photoSizePx, photoSizePx, cfg.photoAlign, !isModerno);
         }
 
-        // 2. Nombre, rol y contacto en párrafos normales
         bodyXml += wParagraph(
           wRun(name, { font: cfg.font, sizePt: basePt * 1.75, bold: true, color: cfg.primary }),
           { align: cfg.align, before: 0, after: 30, borderLeft: isModerno ? cfg.primary : null, borderSize: 24 }
@@ -779,7 +794,6 @@
           );
         }
 
-        // 3. Resto del currículum (perfil, experiencia, formación, habilidades e idiomas)
         bodyXml += buildSingleColumnBody(
           profileTitle, profileLines,
           expTitle, expEntries,
@@ -847,15 +861,24 @@
     function addEducation() { const list = document.getElementById("educationList"); const article = document.createElement("article"); article.className = "entry"; article.innerHTML = educationTemplate(); list.appendChild(article); const firstField = article.querySelector('[contenteditable="true"]'); if (firstField) firstField.focus(); }
 
     function loadPhoto(event) {
-      const file = event.target.files[0]; if (!file) return;
+      const input = event && event.target ? event.target : document.getElementById("photoInput");
+      const file = input && input.files && input.files[0];
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = function (e) {
         const img = document.getElementById("profilePhoto");
-        img.src = e.target.result; img.style.display = "block";
+        img.src = e.target.result;
+        img.style.display = "block";
         document.getElementById("photoBlock").classList.remove("oculto");
         document.getElementById("btnAddPhoto").style.display = "none";
+        if (input) input.value = "";
       };
       reader.readAsDataURL(file);
+    }
+
+    const photoInputEl = document.getElementById("photoInput");
+    if (photoInputEl) {
+      photoInputEl.addEventListener("change", loadPhoto);
     }
 
     function removePhoto() {
@@ -867,7 +890,10 @@
     }
 
     function resetDemo() {
-      if (confirm("¿Restaurar el currículum de ejemplo? Se perderán los cambios actuales.")) location.reload();
+      if (confirm("¿Restaurar el currículum de ejemplo? Se perderán los cambios actuales.")) {
+        document.getElementById("themeSelect").value = "theme-clasico";
+        location.reload();
+      }
     }
   </script>
 </body>
